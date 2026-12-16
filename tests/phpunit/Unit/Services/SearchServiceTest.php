@@ -160,6 +160,22 @@ final class SearchServiceTest extends TestCase
     }
 
     #[Test]
+    public function 認証情報が違えば別のキャッシュにする(): void
+    {
+        $cache = new ArrayResultCache();
+        $driver = new FakeSearchDriver($this->response());
+        $query = new SearchQuery('cms', 1, 'u');
+
+        $this->service($driver, $cache)->search($this->settings(['google_agent_search_cache_ttl' => '60']), $query);
+        $this->service($driver, $cache)->search(
+            $this->settings(['google_agent_search_cache_ttl' => '60', 'google_agent_search_api_key' => 'other']),
+            $query
+        );
+
+        $this->assertCount(2, $driver->bodies);
+    }
+
+    #[Test]
     public function 上限超過のときは期限切れのキャッシュを返す(): void
     {
         $cache = new ArrayResultCache();

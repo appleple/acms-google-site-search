@@ -96,6 +96,7 @@ final class SearchService
 
     /**
      * userPseudoId は利用者ごとに変わるため、キャッシュのキーに含めない（同じ検索を共有する）。
+     * 認証情報は含める（差し替えたあとに、以前の権限で取得した結果を出さないため）。
      *
      * @param array<string, mixed> $body
      */
@@ -103,7 +104,12 @@ final class SearchService
     {
         unset($body['userPseudoId']);
 
-        return 'google_agent_search_result_' . hash('sha256', $settings->mode . "\n" . json_encode($body));
+        return 'google_agent_search_result_' . hash('sha256', implode("\n", [
+            $settings->mode,
+            $settings->apiKey,
+            $settings->serviceAccountPath,
+            json_encode($body),
+        ]));
     }
 
     /**
