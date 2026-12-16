@@ -18,7 +18,7 @@ final class LiteDriver implements SearchDriver
 
     public function search(Settings $settings, array $body): array
     {
-        $url = ResponseDecoder::ENDPOINT_BASE . $settings->servingConfigName()
+        $url = $settings->endpointBase() . $settings->servingConfigName()
             . ':searchLite?key=' . rawurlencode($settings->apiKey);
 
         $response = $this->http->post(

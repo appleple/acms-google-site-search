@@ -36,6 +36,12 @@ final class Settings
         'country_code',
     ];
 
+    /**
+     * Why not 50（Advanced website indexing の上限）: 基本のインデックスは 25 件を超える指定を 25 件に切り詰める。
+     * 応答からインデックスの種類は分からず、次のページの開始位置が指定の件数でずれて、間の結果が表示されなくなるため。
+     */
+    private const MAX_PAGE_SIZE = 25;
+
     private const IDENTIFIER_PATTERN = '/\A[A-Za-z0-9_-]+\z/';
 
     /**
@@ -86,7 +92,7 @@ final class Settings
             servingConfig: self::orDefault($get('serving_config'), 'default_search'),
             apiKey: $fromEnv(self::ENV_API_KEY, $get('api_key')),
             serviceAccountPath: $fromEnv(self::ENV_SERVICE_ACCOUNT_PATH, $get('service_account_path')),
-            pageSize: self::intInRange($get('page_size'), 10, 1, 50, true),
+            pageSize: self::intInRange($get('page_size'), 10, 1, self::MAX_PAGE_SIZE, true),
             safeSearch: $get('safe_search') === 'on',
             spellCorrection: $spell,
             countryCode: preg_match('/\A[a-z]{2}\z/', $country) === 1 ? $country : '',
@@ -139,6 +145,16 @@ final class Settings
         }
 
         return $problems;
+    }
+
+    /**
+     * us / eu のアプリは、そのロケーション専用のホストに送る必要がある。
+     */
+    public function endpointBase(): string
+    {
+        $prefix = $this->location === 'global' ? '' : $this->location . '-';
+
+        return 'https://' . $prefix . 'discoveryengine.googleapis.com/v1/';
     }
 
     /**

@@ -20,7 +20,7 @@ final class SearchException extends RuntimeException
     public const QUOTA_EXCEEDED = 'quota_exceeded';
     /** API キー・トークンの誤り、権限不足 */
     public const AUTH_ERROR = 'auth_error';
-    /** リクエストの値の誤り（不正な API キーもここに含まれる） */
+    /** リクエストの値の誤り */
     public const INVALID_ARGUMENT = 'invalid_argument';
     /** プロジェクト・エンジン・servingConfig が見つからない */
     public const NOT_FOUND = 'not_found';

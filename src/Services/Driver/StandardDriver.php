@@ -21,7 +21,7 @@ final class StandardDriver implements SearchDriver
 
     public function search(Settings $settings, array $body): array
     {
-        $url = ResponseDecoder::ENDPOINT_BASE . $settings->servingConfigName() . ':search';
+        $url = $settings->endpointBase() . $settings->servingConfigName() . ':search';
 
         $response = $this->http->post(
             $url,

@@ -110,12 +110,12 @@ final class SettingsTest extends TestCase
     }
 
     #[Test]
-    public function 件数は_1_から_50_の範囲に収める(): void
+    public function 件数は_1_から_25_の範囲に収める(): void
     {
         $values = $this->liteValues();
 
         $values['google_agent_search_page_size'] = '100';
-        $this->assertSame(50, $this->settings($values)->pageSize);
+        $this->assertSame(25, $this->settings($values)->pageSize);
 
         $values['google_agent_search_page_size'] = '0';
         $this->assertSame(1, $this->settings($values)->pageSize);
@@ -171,6 +171,20 @@ final class SettingsTest extends TestCase
             $this->settings($this->liteValues())->servingConfigName()
         );
     }
+
+    #[Test]
+    public function 接続先のホストはロケーションで変わる(): void
+    {
+        $values = $this->liteValues();
+        $this->assertSame('https://discoveryengine.googleapis.com/v1/', $this->settings($values)->endpointBase());
+
+        $values['google_agent_search_location'] = 'us';
+        $this->assertSame('https://us-discoveryengine.googleapis.com/v1/', $this->settings($values)->endpointBase());
+
+        $values['google_agent_search_location'] = 'eu';
+        $this->assertSame('https://eu-discoveryengine.googleapis.com/v1/', $this->settings($values)->endpointBase());
+    }
+
     /**
      * @param array<string, string> $blog
      * @param array<string, string> $module

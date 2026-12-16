@@ -17,9 +17,10 @@ use PHPUnit\Framework\Attributes\Test;
 
 final class DriverTest extends TestCase
 {
-    private function settings(string $mode = 'lite'): Settings
+    private function settings(string $mode = 'lite', string $location = ''): Settings
     {
         $values = [
+            'google_agent_search_location' => $location,
             'google_agent_search_mode' => $mode,
             'google_agent_search_project_id' => 'p',
             'google_agent_search_engine_id' => 'e',
@@ -67,6 +68,24 @@ final class DriverTest extends TestCase
             $http->requests[0]['url']
         );
         $this->assertSame('Bearer ya29.token', $http->requests[0]['headers']['Authorization']);
+    }
+
+    #[Test]
+    public function どちらの方式もロケーションのホストに送る(): void
+    {
+        $http = new FakeHttpClient(new HttpResponse(200, '{"results":[]}'));
+        $tokens = new class implements AccessTokenProvider {
+            public function token(Settings $settings): string
+            {
+                return 'ya29.token';
+            }
+        };
+
+        (new LiteDriver($http))->search($this->settings('lite', 'eu'), ['query' => 'q']);
+        (new StandardDriver($http, $tokens))->search($this->settings('standard', 'us'), ['query' => 'q']);
+
+        $this->assertStringStartsWith('https://eu-discoveryengine.googleapis.com/v1/projects/p/locations/eu/', $http->requests[0]['url']);
+        $this->assertStringStartsWith('https://us-discoveryengine.googleapis.com/v1/projects/p/locations/us/', $http->requests[1]['url']);
     }
 
     #[Test]

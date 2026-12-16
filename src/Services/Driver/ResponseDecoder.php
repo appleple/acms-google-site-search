@@ -12,8 +12,6 @@ use Acms\Plugins\GoogleAgentSearch\Services\SearchException;
  */
 final class ResponseDecoder
 {
-    public const ENDPOINT_BASE = 'https://discoveryengine.googleapis.com/v1/';
-
     /**
      * @param array<string, mixed> $body
      */

@@ -102,7 +102,7 @@
         </div>
       {{ form.row_end() }}
 
-      {{ form.row_start('google_agent_search_location', 'ロケーション', '空欄なら global') }}
+      {{ form.row_start('google_agent_search_location', 'ロケーション', 'アプリを作った場所（global / us / eu）。空欄なら global') }}
         <input id="google_agent_search_location" type="text" name="google_agent_search_location" value="{{ config.get('google_agent_search_location') }}" placeholder="global" class="acms-admin-form-width-medium" />
         <input type="hidden" name="config[]" value="google_agent_search_location" />
         <input type="hidden" name="google_agent_search_location:validator#regex" value="^[A-Za-z0-9_-]*$" id="validator-google_agent_search_location-regex" />
