@@ -134,10 +134,10 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 
 <!-- BEGIN queries -->
 <!-- BEGIN previousPage:loop -->
-<a href="?keyword=%{KEYWORD}[url]&start={startIndex}">前へ</a>
+<a href="?keyword={encodedSearchTerms}&start={startIndex}">前へ</a>
 <!-- END previousPage:loop -->
 <!-- BEGIN nextPage:loop -->
-<a href="?keyword=%{KEYWORD}[url]&start={startIndex}">次へ</a>
+<a href="?keyword={encodedSearchTerms}&start={startIndex}">次へ</a>
 <!-- END nextPage:loop -->
 <!-- END queries -->
 
@@ -146,7 +146,7 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 <!-- BEGIN_IF [{isCurrent}/nem] -->
 <span>{page}</span>
 <!-- ELSE -->
-<a href="?keyword=%{KEYWORD}[url]&start={startIndex}">{page}</a>
+<a href="?keyword={encodedSearchTerms}&start={startIndex}">{page}</a>
 <!-- END_IF -->
 <!-- END pages:loop -->
 <!-- END pager -->
@@ -160,6 +160,7 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 - `htmlTitle` / `htmlSnippet` / `htmlFormattedUrl` は `<b>` と `<br>` 以外のタグを取り除いた HTML なので、`[raw]` で出力してかまいません。
 - ブロックの中に、ルートにある変数（`{keyword}` / `{searchStatus}`）を書かないでください。標準テンプレートのエンジンは、ルートで値が決まった変数を含むブロックを、そのブロックが出力対象でなくても表示します。`notFound` の中では `{searchTerms}` を使います（ブロックの外なら `%{KEYWORD}` も使えます）。
 - 真偽値（`isCurrent` / `isApplied` / `isStale`）は、標準テンプレートでは真が `1`、偽が空文字で出ます。条件は `[{isCurrent}/nem]` のように書きます。
+- ページ送りのリンクのキーワードは、URL エンコード済みの `{encodedSearchTerms}` で出力します。`%{KEYWORD}` には校正オプションが効かず、`{searchTerms}[urlencode]` は先に HTML エスケープされるため、どちらも `&` などを含むキーワードでリンクが壊れます。
 - 複数ワードを URL エンコードするための `API_KEYWORD` の Hook は不要です（キーワードは JSON の本文で送るため）。
 
 ### Twig テンプレート
@@ -199,8 +200,8 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 | `notFound.searchTerms` | 0 件のときだけ出る（中身は検索キーワード） |
 | `searchInformation` | `totalResults` / `formattedTotalResults`（Google の推定値） |
 | `queries.request[]` | `searchTerms` / `startIndex` / `count` / `totalResults` |
-| `queries.previousPage[]` / `queries.nextPage[]` | `startIndex` / `count`。前後のページがあるときだけ出る |
-| `pager.pages[]` | `page` / `startIndex` / `isCurrent`（最大 10 件、最大ページ数まで） |
+| `queries.previousPage[]` / `queries.nextPage[]` | `searchTerms` / `encodedSearchTerms`（URL エンコード済み） / `startIndex` / `count`。前後のページがあるときだけ出る |
+| `pager.pages[]` | `page` / `encodedSearchTerms`（URL エンコード済み） / `startIndex` / `isCurrent`（最大 10 件、最大ページ数まで） |
 | `spelling` | `correctedQuery` / `htmlCorrectedQuery` / `isApplied`（スペル訂正があったときだけ） |
 
 リンクは `http` / `https` の URL だけを出します。

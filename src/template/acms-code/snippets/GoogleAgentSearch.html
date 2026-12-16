@@ -44,10 +44,10 @@
 
 &lt;!-- BEGIN queries --&gt;
 &lt;!-- BEGIN previousPage:loop --&gt;
-&lt;a href="?keyword=%{KEYWORD}[url]&amp;start={startIndex}"&gt;前へ&lt;/a&gt;
+&lt;a href="?keyword={encodedSearchTerms}&amp;start={startIndex}"&gt;前へ&lt;/a&gt;
 &lt;!-- END previousPage:loop --&gt;
 &lt;!-- BEGIN nextPage:loop --&gt;
-&lt;a href="?keyword=%{KEYWORD}[url]&amp;start={startIndex}"&gt;次へ&lt;/a&gt;
+&lt;a href="?keyword={encodedSearchTerms}&amp;start={startIndex}"&gt;次へ&lt;/a&gt;
 &lt;!-- END nextPage:loop --&gt;
 &lt;!-- END queries --&gt;
 
@@ -56,7 +56,7 @@
 &lt;!-- BEGIN_IF [{isCurrent}/nem] --&gt;
 &lt;span&gt;{page}&lt;/span&gt;
 &lt;!-- ELSE --&gt;
-&lt;a href="?keyword=%{KEYWORD}[url]&amp;start={startIndex}"&gt;{page}&lt;/a&gt;
+&lt;a href="?keyword={encodedSearchTerms}&amp;start={startIndex}"&gt;{page}&lt;/a&gt;
 &lt;!-- END_IF --&gt;
 &lt;!-- END pages:loop --&gt;
 &lt;!-- END pager --&gt;

@@ -63,10 +63,14 @@
       <var>totalResults<span>推定件数</span></var>
     </fieldset>
     <fieldset class="loop"><legend class="loop">previousPage:loop<span>前のページがあるとき</span></legend>
+      <var>searchTerms<span>検索キーワード</span></var>
+      <var>encodedSearchTerms<span>URL エンコード済みの検索キーワード（?keyword= に渡す）</span></var>
       <var>startIndex<span>前のページの先頭の位置（?start= に渡す）</span></var>
       <var>count<span>1 ページの件数</span></var>
     </fieldset>
     <fieldset class="loop"><legend class="loop">nextPage:loop<span>次のページがあるとき</span></legend>
+      <var>searchTerms<span>検索キーワード</span></var>
+      <var>encodedSearchTerms<span>URL エンコード済みの検索キーワード（?keyword= に渡す）</span></var>
       <var>startIndex<span>次のページの先頭の位置（?start= に渡す）</span></var>
       <var>count<span>1 ページの件数</span></var>
     </fieldset>
@@ -74,6 +78,7 @@
 
   <fieldset><legend>pager<span>ページ番号（最大 10 件、最大ページ数まで）</span></legend>
     <fieldset class="loop"><legend class="loop">pages:loop<span>ページ番号のループ</span></legend>
+      <var>encodedSearchTerms<span>URL エンコード済みの検索キーワード（?keyword= に渡す）</span></var>
       <var>page<span>ページ番号</span></var>
       <var>startIndex<span>そのページの先頭の位置（?start= に渡す）</span></var>
       <var>isCurrent<span>今のページのとき 1</span></var>

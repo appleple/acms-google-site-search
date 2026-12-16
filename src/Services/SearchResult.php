@@ -22,7 +22,7 @@ namespace Acms\Plugins\GoogleAgentSearch\Services;
  *     image: string,
  *     pagemap?: array<mixed>
  * }
- * @phpstan-type PageLink array{startIndex: int, count: int}
+ * @phpstan-type PageLink array{searchTerms: string, encodedSearchTerms: string, startIndex: int, count: int}
  * @phpstan-type SearchQueries array{
  *     request: list<array{searchTerms: string, startIndex: int, count: int, totalResults: string}>,
  *     previousPage?: list<PageLink>,
@@ -37,7 +37,7 @@ namespace Acms\Plugins\GoogleAgentSearch\Services;
  *     notFound?: array{searchTerms: string},
  *     searchInformation?: array{totalResults: string, formattedTotalResults: string},
  *     queries?: SearchQueries,
- *     pager?: array{pages: list<array{page: int, startIndex: int, isCurrent: bool}>},
+ *     pager?: array{pages: list<array{page: int, encodedSearchTerms: string, startIndex: int, isCurrent: bool}>},
  *     spelling?: array{correctedQuery: string, htmlCorrectedQuery: string, isApplied: bool}
  * }
  */

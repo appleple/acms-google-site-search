@@ -173,11 +173,14 @@ final class LegacyResponseMapper
             'totalResults' => (string) $totalSize,
         ];
         $queries = ['request' => [$request]];
+        // Why not テンプレートの [urlencode]: 標準テンプレートのエンジンは先に HTML エスケープするため、& が %26amp%3B になる。
         if ($count === 0) {
             return $queries;
         }
         if ($query->start > 1) {
             $previous = [
+                'searchTerms' => $query->keyword,
+                'encodedSearchTerms' => rawurlencode($query->keyword),
                 'startIndex' => max(1, $query->start - $settings->pageSize),
                 'count' => $settings->pageSize,
             ];
@@ -186,6 +189,8 @@ final class LegacyResponseMapper
         $nextStart = $query->start + $settings->pageSize;
         if ($hasNextToken && $this->pageOf($nextStart, $settings) <= $settings->maxPages) {
             $next = [
+                'searchTerms' => $query->keyword,
+                'encodedSearchTerms' => rawurlencode($query->keyword),
                 'startIndex' => $nextStart,
                 'count' => $settings->pageSize,
             ];
@@ -196,7 +201,7 @@ final class LegacyResponseMapper
     }
 
     /**
-     * @return list<array{page: int, startIndex: int, isCurrent: bool}>
+     * @return list<array{page: int, encodedSearchTerms: string, startIndex: int, isCurrent: bool}>
      */
     private function pages(SearchQuery $query, Settings $settings, int $totalSize, bool $hasNextToken): array
     {
@@ -212,6 +217,7 @@ final class LegacyResponseMapper
         for ($page = $first; $page <= $last; $page++) {
             $pages[] = [
                 'page' => $page,
+                'encodedSearchTerms' => rawurlencode($query->keyword),
                 'startIndex' => ($page - 1) * $settings->pageSize + 1,
                 'isCurrent' => $page === $current,
             ];

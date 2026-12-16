@@ -79,7 +79,7 @@ final class LegacyResponseMapperTest extends TestCase
 
     /**
      * @param SearchVars $vars
-     * @return list<array{page: int, startIndex: int, isCurrent: bool}>
+     * @return list<array{page: int, encodedSearchTerms: string, startIndex: int, isCurrent: bool}>
      */
     private function pages(array $vars): array
     {
@@ -225,9 +225,24 @@ final class LegacyResponseMapperTest extends TestCase
             [['searchTerms' => 'cms', 'startIndex' => 11, 'count' => 10, 'totalResults' => '35']],
             $this->queries($vars)['request']
         );
-        $this->assertSame([['startIndex' => 1, 'count' => 10]], $this->queries($vars)['previousPage'] ?? null);
-        $this->assertSame([['startIndex' => 21, 'count' => 10]], $this->queries($vars)['nextPage'] ?? null);
+        $this->assertSame([['searchTerms' => 'cms', 'encodedSearchTerms' => 'cms', 'startIndex' => 1, 'count' => 10]], $this->queries($vars)['previousPage'] ?? null);
+        $this->assertSame([['searchTerms' => 'cms', 'encodedSearchTerms' => 'cms', 'startIndex' => 21, 'count' => 10]], $this->queries($vars)['nextPage'] ?? null);
         $this->assertSame(11, $this->items($vars)[0]['index']);
+    }
+
+    #[Test]
+    public function ページ送りのキーワードは記号を含んでもリンクに使える形で出す(): void
+    {
+        $vars = (new LegacyResponseMapper())->map([
+            'results' => array_fill(0, 10, $this->searchResult(['link' => 'https://example.com/'])),
+            'totalSize' => 35,
+            'nextPageToken' => 'token',
+        ], new SearchQuery('A&B 検索', 11, 'u'), $this->settings());
+
+        $encoded = 'A%26B%20%E6%A4%9C%E7%B4%A2';
+        $this->assertSame($encoded, $this->queries($vars)['previousPage'][0]['encodedSearchTerms'] ?? null);
+        $this->assertSame($encoded, $this->queries($vars)['nextPage'][0]['encodedSearchTerms'] ?? null);
+        $this->assertSame([$encoded], array_values(array_unique(array_column($this->pages($vars), 'encodedSearchTerms'))));
     }
 
     #[Test]
@@ -264,9 +279,9 @@ final class LegacyResponseMapperTest extends TestCase
         ], 11);
 
         $this->assertSame([
-            ['page' => 1, 'startIndex' => 1, 'isCurrent' => false],
-            ['page' => 2, 'startIndex' => 11, 'isCurrent' => true],
-            ['page' => 3, 'startIndex' => 21, 'isCurrent' => false],
+            ['page' => 1, 'encodedSearchTerms' => 'cms', 'startIndex' => 1, 'isCurrent' => false],
+            ['page' => 2, 'encodedSearchTerms' => 'cms', 'startIndex' => 11, 'isCurrent' => true],
+            ['page' => 3, 'encodedSearchTerms' => 'cms', 'startIndex' => 21, 'isCurrent' => false],
         ], $this->pages($vars));
     }
 
