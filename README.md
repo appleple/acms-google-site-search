@@ -197,6 +197,7 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 | `error.code` | 失敗の種類（下表） |
 | `isStale` | 上限超過のため古いキャッシュを返したとき `true` |
 | `items[]` | `index` / `title` / `htmlTitle` / `link` / `displayLink` / `formattedUrl` / `htmlFormattedUrl` / `snippet` / `htmlSnippet` / `image` / `pagemap` |
+| `items[].pagemap` | Google が返したページの付加情報。`cse_image[]`（`src`）/ `cse_thumbnail[]`（`src` / `width` / `height`）/ `metatags[]`（`og:title` / `og:description` / `og:image` など） |
 | `notFound.searchTerms` | 0 件のときだけ出る（中身は検索キーワード） |
 | `searchInformation` | `totalResults` / `formattedTotalResults`（Google の推定値） |
 | `queries.request[]` | `searchTerms` / `startIndex` / `count` / `totalResults` |
@@ -205,6 +206,24 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 | `spelling` | `correctedQuery` / `htmlCorrectedQuery` / `isApplied`（スペル訂正があったときだけ） |
 
 リンクは `http` / `https` の URL だけを出します。
+
+`pagemap` の中身はページによって変わります。`metatags[]` は、ページのメタタグの `name` / `property` の値がそのまま変数名になり、あるものだけ出ます。
+
+```html
+<!-- 標準テンプレート（items:loop の中） -->
+<!-- BEGIN pagemap -->
+<!-- BEGIN metatags:loop -->
+<p>{og:description}</p>
+<!-- END metatags:loop -->
+<!-- END pagemap -->
+```
+
+```twig
+{# Twig: 変数名に : を含むため、[] で取り出す #}
+{% for meta in item.pagemap.metatags ?? [] %}
+  <p>{{ meta['og:description'] ?? '' }}</p>
+{% endfor %}
+```
 
 ### エラーコード
 
