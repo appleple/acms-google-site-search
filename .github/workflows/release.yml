@@ -18,7 +18,14 @@ permissions:
   contents: write
 
 jobs:
+  # Publish only what passed the checks: a tag can point at a commit whose CI is still running or failed.
+  test:
+    uses: ./.github/workflows/test.yml
+    permissions:
+      contents: read
+
   release:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

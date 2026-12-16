@@ -49,6 +49,14 @@ $run = static function (string $command) use ($root): void {
     }
 };
 
+// Why not `git add -A`: it would sweep unrelated or held-back local edits into a public release.
+// Refuse to start unless the tree is clean, then commit only the file that setVersion() rewrites.
+$changes = trim((string) shell_exec('git -C ' . escapeshellarg($root) . ' status --porcelain'));
+if ($changes !== '') {
+    fwrite(STDERR, "The working tree is not clean. Commit or stash these changes first:\n{$changes}\n");
+    exit(1);
+}
+
 try {
     $packager = new Packager($root);
     $current = $packager->currentVersion();
@@ -58,8 +66,7 @@ try {
     $packager->setVersion($new);
     echo "Version: {$current} -> {$new}\n";
 
-    $run('add -A');
-    $run('commit -m ' . escapeshellarg($tag));
+    $run('commit -m ' . escapeshellarg($tag) . ' -- src/ServiceProvider.php');
     // Annotated tag: `git push --follow-tags` only pushes annotated tags, so a lightweight
     // `git tag <tag>` would never reach the remote and the Release workflow would not fire.
     $run('tag -a ' . escapeshellarg($tag) . ' -m ' . escapeshellarg($tag));
