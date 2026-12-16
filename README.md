@@ -6,9 +6,16 @@ Google Custom Search JSON API（Json_2Tpl で使っていたもの）は **2027-
 
 ## 動作環境
 
-- a-blog cms Ver. 3.2.27 以降
-- PHP 8.1〜8.5
+- a-blog cms: Ver. 3.2.29以降の3.2.x (3.3+ not tested yet)
+- PHP: 8.1 – 8.5 (8.6+ not tested yet)
+- OpenSSL（PHP Extension。standard モードでアクセストークンを取得するときに使う）
 - `HOOK_ENABLE` の設定は不要です（Hook を使いません）
+
+## ダウンロード
+
+[Google Agent Search](https://github.com/appleple/acms-google-agent-search/releases/latest/download/GoogleAgentSearch.zip)
+
+zip を展開し、`GoogleAgentSearch` ディレクトリを `extension/plugins/` に置きます。
 
 ## できること
 
@@ -41,7 +48,9 @@ Google Custom Search JSON API（Json_2Tpl で使っていたもの）は **2027-
 
 ## セットアップ（standard モード・サービスアカウント）
 
-公開ウェブサイト以外のデータストアや、Google が推奨する `search` メソッドを使う場合はこちらです。
+API キーではなくサービスアカウントで認証したい場合や、Google が推奨する `search` メソッドを使う場合はこちらです。
+
+検索の対象は lite と同じく、ウェブサイトのデータストアです。リンクが `http` / `https` でない結果（Cloud Storage のファイルなど）は出力しません。また、サービスアカウントの権限で検索するため、閲覧者ごとに結果を出し分けることはできません。
 
 1. lite の手順 1〜2 と同じくアプリとデータストアを作ります。
 2. サービスアカウントを作り、Discovery Engine の閲覧者（`roles/discoveryengine.viewer`）以上のロールを付けて、JSON キーをダウンロードします。
@@ -72,7 +81,7 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 | 接続方式 | `google_agent_search_mode` | `lite` | `lite`（API キー）/ `standard`（サービスアカウント） |
 | プロジェクト ID | `google_agent_search_project_id` | | 必須 |
 | アプリ（エンジン）ID | `google_agent_search_engine_id` | | 必須 |
-| ロケーション | `google_agent_search_location` | `global` | |
+| ロケーション | `google_agent_search_location` | `global` | `global` / `us` / `eu`。アプリを作った場所に合わせる |
 | サービング設定 | `google_agent_search_serving_config` | `default_search` | |
 | API キー | `google_agent_search_api_key` | | lite で必須 |
 | サービスアカウントキーのパス | `google_agent_search_service_account_path` | | standard で必須 |
@@ -87,7 +96,7 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 
 | 項目 | キー | デフォルト値 | 説明 |
 | --- | --- | --- | --- |
-| 1 ページの件数 | `google_agent_search_page_size` | `10` | 1〜50。Google の上限は基本インデックスで 25、Advanced で 50 |
+| 1 ページの件数 | `google_agent_search_page_size` | `10` | 1〜25（Google の基本インデックスの上限） |
 | 最大ページ数 | `google_agent_search_max_pages` | `10` | 1〜100。これより先のページへのリンクを出さない |
 | スペル訂正 | `google_agent_search_spell_correction` | `auto` | `auto`（訂正して検索）/ `suggestion`（提案のみ）/ `off` |
 | SafeSearch | `google_agent_search_safe_search` | `off` | `on` で有効 |
@@ -261,6 +270,7 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
   - 深いページの `offset` の上限（最大ページ数のデフォルト値 10 の妥当性。2 ページ目の `offset` は確認済み）
   - `userPseudoId` を固定値にしたときの動作と品質への影響
 - **確認済み**（2026-12-10、standard モード・基本インデックス・developer.a-blogcms.jp）: 応答の項目名（`derivedStructData` の `title` / `htmlTitle` / `link` / `displayLink` / `snippets`）、件数、ページ送り、スペル訂正の提案、モジュール ID ごとの件数
+- **確認済み**（2026-12-16、lite モード・基本インデックス・developer.a-blogcms.jp）: 検索結果、件数、0 件、ページ送り、スペル訂正、`pagemap.metatags`、`V2_GoogleAgentSearch` のモジュール ID の件数
 
 ## 開発
 
@@ -268,7 +278,7 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 
 ```
 src/
-├── ServiceProvider.php          # 設定ページ・モジュール選択肢・JS の登録、アンインストール
+├── ServiceProvider.php          # 設定ページ・モジュール選択肢・表示設定・JS の登録、アンインストール
 ├── assets/module-edit.js        # モジュール ID の編集画面に、使う引数（キーワード）を登録する
 ├── GET/GoogleAgentSearch.php    # 標準テンプレート用モジュール
 ├── Modules/Get/V2/GoogleAgentSearch.php  # Twig 用モジュール
@@ -279,7 +289,11 @@ src/
 │   ├── Auth/                    # サービスアカウントのアクセストークン
 │   ├── LegacyResponseMapper.php # 応答を旧 CSE の変数名にする
 │   └── …
-└── template/                    # 設定ページ（Twig）・モジュール選択肢・パンくず・変数表とスニペット
+└── template/
+    ├── admin/main.twig          # 設定ページ
+    ├── admin/module/select.html # モジュール ID の選択肢（admin-module-select）
+    ├── admin/module/config/     # モジュール ID の「表示設定」（admin-module-config-*）
+    └── acms-code/               # 変数表とスニペット
 ```
 
 ```bash
@@ -298,9 +312,11 @@ PHPStan の `scanDirectories` と PHPUnit の `ACMS_ROOT` は、a-blog cms 本�
 
 ```bash
 composer package             # build/GoogleAgentSearch.zip を作る
-composer release:patch       # バージョンを上げてコミット・タグ付け
-git push --follow-tags       # release.yml が zip を GitHub Release に公開
+composer release:patch       # バージョンを上げてコミット・タグ付け（minor / major もある）
+git push --follow-tags       # release.yml がテストに通ったことを確かめ、zip を GitHub Release に公開
 ```
+
+未コミットの変更があると `composer release:*` は止まります。
 
 ## ライセンス
 
