@@ -2,18 +2,18 @@
 <p class="acms-admin-text-info">検索結果の表示の条件を設定します。空欄の項目はデフォルト値（10 件・10 ページ・自動適用・無効・指定なし）になります。認証情報と検索アプリは、Google Agent Search の設定ページで設定します。URL の検索キーワードを使うため、「条件設定」のキーワードはグローバルにしてください。</p>
 <table class="adminTable acms-admin-table-admin-edit">
   <tr>
-    <th><label for="google_agent_search_page_size">1ページの件数</label><i class="acms-admin-icon-tooltip js-acms-tooltip-hover" data-acms-tooltip="1〜50。基本のインデックスは最大 25 件です。"></i></th>
+    <th><label for="google_agent_search_page_size">1ページの件数</label><i class="acms-admin-icon-tooltip js-acms-tooltip-hover" data-acms-tooltip="1〜25"></i></th>
     <td>
-      <input id="google_agent_search_page_size" type="number" min="1" max="50" name="google_agent_search_page_size" value="{google_agent_search_page_size}" placeholder="10" class="acms-admin-form-width-mini" />
+      <input id="google_agent_search_page_size" type="number" min="1" max="25" name="google_agent_search_page_size" value="{google_agent_search_page_size}" placeholder="10" class="acms-admin-form-width-mini" />
       <input type="hidden" name="config[]" value="google_agent_search_page_size" />
       <input type="hidden" name="google_agent_search_page_size:validator#digits" value="true" id="validator-google_agent_search_page_size-digits" />
-      <input type="hidden" name="google_agent_search_page_size:validator#max" value="50" id="validator-google_agent_search_page_size-max" />
+      <input type="hidden" name="google_agent_search_page_size:validator#max" value="25" id="validator-google_agent_search_page_size-max" />
       <div role="alert" aria-live="assertive">
         <div data-validator-label="validator-google_agent_search_page_size-digits" class="validator-result-{google_agent_search_page_size:validator#digits}">
           <p class="error-text"><span class="acms-admin-icon acms-admin-icon-attention" aria-hidden="true"></span>数字で入力してください。</p>
         </div>
         <div data-validator-label="validator-google_agent_search_page_size-max" class="validator-result-{google_agent_search_page_size:validator#max}">
-          <p class="error-text"><span class="acms-admin-icon acms-admin-icon-attention" aria-hidden="true"></span>50 以下で入力してください。</p>
+          <p class="error-text"><span class="acms-admin-icon acms-admin-icon-attention" aria-hidden="true"></span>25 以下で入力してください。</p>
         </div>
       </div>
     </td>

@@ -16,9 +16,10 @@ use Throwable;
 class ServiceProvider extends ACMS_App
 {
     /**
-     * V2 モジュールを extension/plugins に置けるのが Ver. 3.2.27 以降のため。
+     * V2 モジュールを extension/plugins に置けるのは Ver. 3.2.27 以降だが、3.2.28 までは設定の保存時に
+     * API キーが監査ログへ平文で残る（ログのコンテキストの秘密情報を本体が伏せるのは 3.2.29 以降）。
      */
-    public const MIN_ACMS_VERSION = '3.2.27';
+    public const MIN_ACMS_VERSION = '3.2.29';
 
     /**
      * @var string
@@ -60,10 +61,11 @@ class ServiceProvider extends ACMS_App
         }
 
         $inject = InjectTemplate::singleton();
-        $inject->add('admin-module-select', PLUGIN_DIR . 'GoogleAgentSearch/template/module-select.html');
+        $inject->add('admin-module-select', PLUGIN_DIR . 'GoogleAgentSearch/template/admin/module/select.html');
         // 表示の条件はモジュール ID の設定（モジュールの編集画面の「表示設定」）で決める。空欄の項目はデフォルト値になる。
+        // Why not モジュールごとにファイルを分ける: 標準テンプレート用と Twig 用は出力の書き方だけが違い、設定項目は同じため。
         foreach (['GoogleAgentSearch', 'V2_GoogleAgentSearch'] as $moduleName) {
-            $inject->add('admin-module-config-' . $moduleName, PLUGIN_DIR . 'GoogleAgentSearch/template/module-config.html');
+            $inject->add('admin-module-config-' . $moduleName, PLUGIN_DIR . 'GoogleAgentSearch/template/admin/module/config/GoogleAgentSearch.html');
         }
 
         // モジュール ID の編集画面では、使う引数（キーワードだけ）を本体の引数ガイダンスに登録する JS を読み込む。
