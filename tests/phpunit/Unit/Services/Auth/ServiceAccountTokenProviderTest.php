@@ -9,7 +9,14 @@ use Acms\Plugins\GoogleAgentSearch\Services\SearchException;
 use Acms\Plugins\GoogleAgentSearch\Services\Settings;
 use Acms\Plugins\GoogleAgentSearch\Tests\Unit\Doubles\ArrayResultCache;
 use Acms\TestingFramework\TestCase;
+use GuzzleHttp\Exception\ClientException;
+use GuzzleHttp\Exception\ConnectException;
+use GuzzleHttp\Psr7\Request;
+use GuzzleHttp\Psr7\Response;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use RuntimeException;
+use Throwable;
 
 final class ServiceAccountTokenProviderTest extends TestCase
 {
@@ -51,9 +58,10 @@ final class ServiceAccountTokenProviderTest extends TestCase
         return $path;
     }
 
-    private function settings(string $path): Settings
+    private function settings(string $path, string $timeout = ''): Settings
     {
         $values = [
+            'google_agent_search_timeout' => $timeout,
             'google_agent_search_mode' => 'standard',
             'google_agent_search_service_account_path' => $path,
         ];
@@ -140,6 +148,56 @@ final class ServiceAccountTokenProviderTest extends TestCase
             $this->fail('SearchException が投げられなかった');
         } catch (SearchException $e) {
             $this->assertSame(SearchException::AUTH_ERROR, $e->errorCode());
+        }
+    }
+
+    #[Test]
+    public function 設定したタイムアウトでトークンを取得する(): void
+    {
+        $path = $this->writeKey($this->dir . '/private/key.json');
+        $timeouts = [];
+        $provider = new ServiceAccountTokenProvider(
+            new ArrayResultCache(),
+            fn (): int => $this->now,
+            static function (array $key, float $timeout) use (&$timeouts): array {
+                $timeouts[] = $timeout;
+                return ['access_token' => 'token', 'expires_in' => 3600];
+            }
+        );
+
+        $provider->token($this->settings($path, '3'));
+
+        $this->assertSame([3.0], $timeouts);
+    }
+
+    /**
+     * @return iterable<string, array{Throwable, string}>
+     */
+    public static function fetchFailures(): iterable
+    {
+        $request = new Request('POST', 'https://oauth2.googleapis.com/token');
+        yield '接続できない・タイムアウト' => [new ConnectException('timed out', $request), SearchException::NETWORK_ERROR];
+        yield '鍵が無効' => [new ClientException('invalid_grant', $request, new Response(400)), SearchException::AUTH_ERROR];
+        yield '鍵の形式が壊れている' => [new RuntimeException('OpenSSL unable to sign data'), SearchException::AUTH_ERROR];
+    }
+
+    #[Test]
+    #[DataProvider('fetchFailures')]
+    public function トークンの取得の失敗を接続と認証で区別する(Throwable $failure, string $expectedCode): void
+    {
+        $path = $this->writeKey($this->dir . '/private/key.json');
+        $provider = new ServiceAccountTokenProvider(
+            new ArrayResultCache(),
+            fn (): int => $this->now,
+            static fn (array $key, float $timeout): array => throw $failure
+        );
+
+        try {
+            $provider->token($this->settings($path));
+            $this->fail('SearchException が投げられなかった');
+        } catch (SearchException $e) {
+            $this->assertSame($expectedCode, $e->errorCode());
+            $this->assertNull($e->getPrevious());
         }
     }
 }

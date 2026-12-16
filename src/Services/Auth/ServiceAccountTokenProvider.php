@@ -9,6 +9,9 @@ use Acms\Plugins\GoogleAgentSearch\Services\SearchException;
 use Acms\Plugins\GoogleAgentSearch\Services\Settings;
 use Closure;
 use Google\Auth\Credentials\ServiceAccountCredentials;
+use Google\Auth\HttpHandler\HttpHandlerFactory;
+use GuzzleHttp\Client;
+use GuzzleHttp\Exception\ConnectException;
 use Throwable;
 
 /**
@@ -24,7 +27,7 @@ final class ServiceAccountTokenProvider implements AccessTokenProvider
 
     /**
      * @param Closure(): int $now
-     * @param (Closure(array<string, mixed>): array<string, mixed>)|null $fetcher 鍵の内容からトークンの応答を返す（テスト用）
+     * @param (Closure(array<string, mixed>, float): array<string, mixed>)|null $fetcher 鍵の内容とタイムアウトからトークンの応答を返す（テスト用）
      */
     public function __construct(
         private readonly ResultCache $cache,
@@ -49,7 +52,7 @@ final class ServiceAccountTokenProvider implements AccessTokenProvider
             return $cached['token'];
         }
 
-        $response = $this->fetch($key);
+        $response = $this->fetch($key, $settings->timeout);
         $token = $response['access_token'] ?? null;
         if (!is_string($token) || $token === '') {
             throw new SearchException(SearchException::AUTH_ERROR, 'アクセストークンを取得できませんでした');
@@ -92,22 +95,36 @@ final class ServiceAccountTokenProvider implements AccessTokenProvider
      * @param array<string, mixed> $key
      * @return array<string, mixed>
      */
-    private function fetch(array $key): array
+    private function fetch(array $key, float $timeout): array
     {
-        if ($this->fetcher !== null) {
-            return ($this->fetcher)($key);
-        }
-        if (!class_exists(ServiceAccountCredentials::class)) {
+        if ($this->fetcher === null && !class_exists(ServiceAccountCredentials::class)) {
             throw new SearchException(SearchException::CONFIG_ERROR, 'google/auth が見つかりません');
         }
         try {
-            $response = (new ServiceAccountCredentials(self::SCOPE, $key))->fetchAuthToken();
+            return $this->fetcher !== null ? ($this->fetcher)($key, $timeout) : self::requestToken($key, $timeout);
+        } catch (ConnectException $e) {
+            throw new SearchException(SearchException::NETWORK_ERROR, 'Google への接続に失敗しました', 0, '', ['exception' => get_class($e)]);
         } catch (Throwable $e) {
             // Why not $e をつなぐ: 例外に鍵の一部や応答が含まれることがあるため、種類だけを残す。
             throw new SearchException(SearchException::AUTH_ERROR, 'アクセストークンを取得できませんでした', 0, '', ['exception' => get_class($e)]);
         }
+    }
 
+    /**
+     * Why not 既定の HTTP ハンドラ: タイムアウトが無く、Google につながらないと検索ページの表示が止まり続けるため。
+     *
+     * @param array<string, mixed> $key
+     * @return array<string, mixed>
+     */
+    private static function requestToken(array $key, float $timeout): array
+    {
+        $handler = HttpHandlerFactory::build(new Client([
+            'timeout' => $timeout,
+            'connect_timeout' => min($timeout, 5.0),
+        ]));
         /** @var array<string, mixed> $response */
+        $response = (new ServiceAccountCredentials(self::SCOPE, $key))->fetchAuthToken($handler);
+
         return $response;
     }
 }
