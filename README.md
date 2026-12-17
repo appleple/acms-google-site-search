@@ -55,7 +55,7 @@ API キーではなくサービスアカウントで認証したい場合や、G
 1. lite の手順 1〜2 と同じくアプリとデータストアを作ります。
 2. サービスアカウントを作り、Discovery Engine の閲覧者（`roles/discoveryengine.viewer`）以上のロールを付けて、JSON キーをダウンロードします。
 3. JSON キーを置きます。認証に使うため、**公開ディレクトリの外**に置くことを推奨します（例: `/home/example/private/google-site-search.json`）。公開ディレクトリ（a-blog cms の設置ディレクトリ）の中に置く場合は、`.htaccess` などでブラウザから読めないようにしてください（a-blog cms の `private/` には `Deny from all` を書いた `htaccess.txt` が同梱されており、`.htaccess` として置くと配信を止められます）。
-4. 設定ページで「接続方式」を standard にし、サービスアカウントキーのパスを入力します。
+4. 設定ページで「認証の方式」を「サービスアカウント（search）」にし、「サービスアカウントの鍵」に JSON キーのフルパスを入力します。
 
 アクセストークンは有効期限の 5 分前まで再利用します。
 
@@ -78,14 +78,14 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 
 | 項目 | キー | デフォルト値 | 説明 |
 | --- | --- | --- | --- |
-| 接続方式 | `google_site_search_mode` | `lite` | `lite`（API キー）/ `standard`（サービスアカウント） |
+| 認証の方式 | `google_site_search_mode` | `lite` | `lite`（API キー）/ `standard`（サービスアカウント） |
 | プロジェクト ID | `google_site_search_project_id` | | 必須 |
-| アプリ（エンジン）ID | `google_site_search_engine_id` | | 必須 |
+| アプリ ID | `google_site_search_engine_id` | | 必須 |
 | ロケーション | `google_site_search_location` | `global` | `global` / `us` / `eu`。アプリを作った場所に合わせる |
-| サービング設定 | `google_site_search_serving_config` | `default_search` | |
+| serving config | `google_site_search_serving_config` | `default_search` | |
 | API キー | `google_site_search_api_key` | | lite で必須 |
-| サービスアカウントキーのパス | `google_site_search_service_account_path` | | standard で必須 |
-| キャッシュ時間（秒） | `google_site_search_cache_ttl` | `0` | 0〜86400。0 はキャッシュしない |
+| サービスアカウントの鍵 | `google_site_search_service_account_path` | | standard で必須。JSON キーのフルパス |
+| キャッシュ（秒） | `google_site_search_cache_ttl` | `0` | 0〜86400。0 はキャッシュしない |
 | タイムアウト（秒） | `google_site_search_timeout` | `10` | 1〜60 |
 
 ### モジュール ID の「表示設定」
@@ -271,6 +271,7 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
   - `userPseudoId` を固定値にしたときの動作と品質への影響
 - **確認済み**（2026-12-10、standard モード・基本インデックス・developer.a-blogcms.jp）: 応答の項目名（`derivedStructData` の `title` / `htmlTitle` / `link` / `displayLink` / `snippets`）、件数、ページ送り、スペル訂正の提案、モジュール ID ごとの件数
 - **確認済み**（2026-12-16、lite モード・基本インデックス・developer.a-blogcms.jp）: 検索結果、件数、0 件、ページ送り、スペル訂正、`pagemap.metatags`、`V2_GoogleSiteSearch` のモジュール ID の件数
+- **確認済み**（2026-12-17、standard モード・基本インデックス・developer.a-blogcms.jp、標準テンプレートと Twig の両方）: 検索結果、件数、0 件、ページ送り、スペル訂正、`roles/discoveryengine.viewer` だけで検索できること、キーのファイルが無いときの `config_error`、無効なキーのときの `auth_error`
 
 ## 開発
 
