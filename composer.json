@@ -1,5 +1,5 @@
 {
-    "name": "ablogcms/google-agent-search",
+    "name": "ablogcms/google-site-search",
     "description": "a-blog cms plugin: site search with Google Agent Search (Vertex AI Search), the successor to the Custom Search JSON API",
     "type": "project",
     "license": "MIT",
@@ -22,12 +22,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Acms\\Plugins\\GoogleAgentSearch\\": "src/"
+            "Acms\\Plugins\\GoogleSiteSearch\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Acms\\Plugins\\GoogleAgentSearch\\Tests\\": "tests/phpunit/"
+            "Acms\\Plugins\\GoogleSiteSearch\\Tests\\": "tests/phpunit/"
         }
     },
     "scripts": {

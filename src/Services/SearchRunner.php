@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Services;
+namespace Acms\Plugins\GoogleSiteSearch\Services;
 
-use Acms\Plugins\GoogleAgentSearch\Services\Auth\ServiceAccountTokenProvider;
-use Acms\Plugins\GoogleAgentSearch\Services\Cache\CoreResultCache;
-use Acms\Plugins\GoogleAgentSearch\Services\Driver\LiteDriver;
-use Acms\Plugins\GoogleAgentSearch\Services\Driver\SearchDriver;
-use Acms\Plugins\GoogleAgentSearch\Services\Driver\StandardDriver;
-use Acms\Plugins\GoogleAgentSearch\Services\Http\GuzzleHttpClient;
+use Acms\Plugins\GoogleSiteSearch\Services\Auth\ServiceAccountTokenProvider;
+use Acms\Plugins\GoogleSiteSearch\Services\Cache\CoreResultCache;
+use Acms\Plugins\GoogleSiteSearch\Services\Driver\LiteDriver;
+use Acms\Plugins\GoogleSiteSearch\Services\Driver\SearchDriver;
+use Acms\Plugins\GoogleSiteSearch\Services\Driver\StandardDriver;
+use Acms\Plugins\GoogleSiteSearch\Services\Http\GuzzleHttpClient;
 use Acms\Services\Facades\Cache;
 use Acms\Services\Facades\Common;
 use Throwable;
@@ -38,7 +38,7 @@ final class SearchRunner
             $service = new SearchService(self::driver($settings, $cache, $now), $cache, $now);
             $result = $service->search($settings, $query);
         } catch (Throwable $e) {
-            \AcmsLogger::warning('GoogleAgentSearch: 検索の処理中に想定外のエラーが発生しました', Common::exceptionArray($e, ['bid' => $blogId]));
+            \AcmsLogger::warning('GoogleSiteSearch: 検索の処理中に想定外のエラーが発生しました', Common::exceptionArray($e, ['bid' => $blogId]));
 
             return ['keyword' => $keyword, 'searchStatus' => 'error', 'error' => ['code' => 'unexpected_error']];
         }
@@ -107,7 +107,7 @@ final class SearchRunner
      */
     private static function report(int $blogId, SearchException $e): void
     {
-        $throttleKey = 'google_agent_search_log_' . $blogId . '_' . $e->errorCode();
+        $throttleKey = 'google_site_search_log_' . $blogId . '_' . $e->errorCode();
         try {
             if (Cache::temp()->has($throttleKey)) {
                 return;
@@ -123,7 +123,7 @@ final class SearchRunner
             'httpStatus' => $e->httpStatus(),
             'googleMessage' => $e->googleMessage(),
         ] + $e->context();
-        $message = 'GoogleAgentSearch: ' . $e->getMessage();
+        $message = 'GoogleSiteSearch: ' . $e->getMessage();
 
         if ($e->errorCode() === SearchException::QUOTA_EXCEEDED) {
             \AcmsLogger::notice($message, $context);

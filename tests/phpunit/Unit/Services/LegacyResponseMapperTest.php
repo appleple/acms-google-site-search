@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Tests\Unit\Services;
+namespace Acms\Plugins\GoogleSiteSearch\Tests\Unit\Services;
 
-use Acms\Plugins\GoogleAgentSearch\Services\LegacyResponseMapper;
-use Acms\Plugins\GoogleAgentSearch\Services\SearchQuery;
-use Acms\Plugins\GoogleAgentSearch\Services\SearchResult;
-use Acms\Plugins\GoogleAgentSearch\Services\Settings;
+use Acms\Plugins\GoogleSiteSearch\Services\LegacyResponseMapper;
+use Acms\Plugins\GoogleSiteSearch\Services\SearchQuery;
+use Acms\Plugins\GoogleSiteSearch\Services\SearchResult;
+use Acms\Plugins\GoogleSiteSearch\Services\Settings;
 use Acms\TestingFramework\TestCase;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -24,9 +24,9 @@ final class LegacyResponseMapperTest extends TestCase
     private function settings(array $overrides = []): Settings
     {
         $values = $overrides + [
-            'google_agent_search_project_id' => 'p',
-            'google_agent_search_engine_id' => 'e',
-            'google_agent_search_api_key' => 'k',
+            'google_site_search_project_id' => 'p',
+            'google_site_search_engine_id' => 'e',
+            'google_site_search_api_key' => 'k',
         ];
 
         return Settings::fromConfig(static fn (string $key): string => $values[$key] ?? '');
@@ -264,7 +264,7 @@ final class LegacyResponseMapperTest extends TestCase
             'results' => array_fill(0, 10, $this->searchResult(['link' => 'https://example.com/'])),
             'totalSize' => 500,
             'nextPageToken' => 'token',
-        ], 21, ['google_agent_search_max_pages' => '3']);
+        ], 21, ['google_site_search_max_pages' => '3']);
 
         $this->assertArrayNotHasKey('nextPage', $this->queries($vars));
     }
@@ -303,7 +303,7 @@ final class LegacyResponseMapperTest extends TestCase
             'results' => array_fill(0, 10, $this->searchResult(['link' => 'https://example.com/'])),
             'totalSize' => 1000,
             'nextPageToken' => 'token',
-        ], 1, ['google_agent_search_max_pages' => '5']);
+        ], 1, ['google_site_search_max_pages' => '5']);
 
         $this->assertCount(5, $this->pages($vars));
     }
@@ -328,7 +328,7 @@ final class LegacyResponseMapperTest extends TestCase
         $vars = $this->map([
             'results' => [$this->searchResult(['link' => 'https://example.com/'])],
             'correctedQuery' => 'corrected',
-        ], 1, ['google_agent_search_spell_correction' => 'off']);
+        ], 1, ['google_site_search_spell_correction' => 'off']);
 
         $this->assertArrayNotHasKey('spelling', $vars);
     }
@@ -339,7 +339,7 @@ final class LegacyResponseMapperTest extends TestCase
         $vars = $this->map([
             'results' => [$this->searchResult(['link' => 'https://example.com/'])],
             'correctedQuery' => 'corrected',
-        ], 1, ['google_agent_search_spell_correction' => 'suggestion']);
+        ], 1, ['google_site_search_spell_correction' => 'suggestion']);
 
         $this->assertFalse($vars['spelling']['isApplied'] ?? null);
     }

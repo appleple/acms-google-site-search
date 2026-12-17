@@ -1,4 +1,4 @@
-# Google Agent Search
+# Google Site Search
 
 Google の Agent Search（旧 Vertex AI Search / Discovery Engine API）を使って、a-blog cms でサイト内検索をします。
 
@@ -13,15 +13,15 @@ Google Custom Search JSON API（Json_2Tpl で使っていたもの）は **2027-
 
 ## ダウンロード
 
-[Google Agent Search](https://github.com/appleple/acms-google-agent-search/releases/latest/download/GoogleAgentSearch.zip)
+[Google Site Search](https://github.com/appleple/acms-google-agent-search/releases/latest/download/GoogleSiteSearch.zip)
 
-zip を展開し、`GoogleAgentSearch` ディレクトリを `extension/plugins/` に置きます。
+zip を展開し、`GoogleSiteSearch` ディレクトリを `extension/plugins/` に置きます。
 
 ## できること
 
 | 機能 | 説明 |
 | --- | --- |
-| 検索モジュール | 標準テンプレート用の `GoogleAgentSearch`、Twig テンプレート用の `V2_GoogleAgentSearch` |
+| 検索モジュール | 標準テンプレート用の `GoogleSiteSearch`、Twig テンプレート用の `V2_GoogleSiteSearch` |
 | 旧変数との互換 | `items` / `htmlTitle` / `link` / `snippet` / `queries.nextPage` / `searchInformation.totalResults` / `spelling.correctedQuery` など |
 | ページャー | `start`（1 始まり）を Google の `offset`（0 始まり）に変換。ページ番号の一覧 `pager.pages` も出す |
 | 2 つの接続方式 | **lite**（API キー・searchLite）と **standard**（サービスアカウント・search） |
@@ -42,8 +42,8 @@ zip を展開し、`GoogleAgentSearch` ディレクトリを `extension/plugins/
 3. API キーを作ります。
    - アプリケーションの制限: **リファラー制限は付けない**（ブラウザのプライバシー設定でリファラーが送られないことがあるため）。代わりに **IP アドレス制限**（Web サーバーの IP）を付けます
    - API の制限: `discoveryengine.googleapis.com` だけに絞ります
-4. a-blog cms の管理画面で Google Agent Search をインストールし、使うブログで有効にします。
-5. 管理画面の「Google Agent Search」の設定ページで、プロジェクト ID・アプリ（エンジン）ID・API キーを入力して保存します。
+4. a-blog cms の管理画面で Google Site Search をインストールし、使うブログで有効にします。
+5. 管理画面の「Google Site Search」の設定ページで、プロジェクト ID・アプリ（エンジン）ID・API キーを入力して保存します。
 6. 検索テンプレートのモジュール名を差し替えます（「テンプレートの移行」を参照）。
 
 ## セットアップ（standard モード・サービスアカウント）
@@ -54,7 +54,7 @@ API キーではなくサービスアカウントで認証したい場合や、G
 
 1. lite の手順 1〜2 と同じくアプリとデータストアを作ります。
 2. サービスアカウントを作り、Discovery Engine の閲覧者（`roles/discoveryengine.viewer`）以上のロールを付けて、JSON キーをダウンロードします。
-3. JSON キーを置きます。認証に使うため、**公開ディレクトリの外**に置くことを推奨します（例: `/home/example/private/google-agent-search.json`）。公開ディレクトリ（a-blog cms の設置ディレクトリ）の中に置く場合は、`.htaccess` などでブラウザから読めないようにしてください（a-blog cms の `private/` には `Deny from all` を書いた `htaccess.txt` が同梱されており、`.htaccess` として置くと配信を止められます）。
+3. JSON キーを置きます。認証に使うため、**公開ディレクトリの外**に置くことを推奨します（例: `/home/example/private/google-site-search.json`）。公開ディレクトリ（a-blog cms の設置ディレクトリ）の中に置く場合は、`.htaccess` などでブラウザから読めないようにしてください（a-blog cms の `private/` には `Deny from all` を書いた `htaccess.txt` が同梱されており、`.htaccess` として置くと配信を止められます）。
 4. 設定ページで「接続方式」を standard にし、サービスアカウントキーのパスを入力します。
 
 アクセストークンは有効期限の 5 分前まで再利用します。
@@ -65,12 +65,12 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 
 | 環境変数 | 内容 |
 | --- | --- |
-| `GOOGLE_AGENT_SEARCH_API_KEY` | API キー（lite） |
-| `GOOGLE_AGENT_SEARCH_SERVICE_ACCOUNT_PATH` | サービスアカウントキーのパス（standard） |
+| `GOOGLE_SITE_SEARCH_API_KEY` | API キー（lite） |
+| `GOOGLE_SITE_SEARCH_SERVICE_ACCOUNT_PATH` | サービスアカウントキーのパス（standard） |
 
 ## 設定項目
 
-接続先と認証情報は Google Agent Search の設定ページ（ブログごと）で、検索結果の表示の条件はモジュール ID の編集画面の「表示設定」で設定します。同じ項目を二か所には置きません。
+接続先と認証情報は Google Site Search の設定ページ（ブログごと）で、検索結果の表示の条件はモジュール ID の編集画面の「表示設定」で設定します。同じ項目を二か所には置きません。
 
 ### 設定ページ（ブログごと）
 
@@ -78,35 +78,35 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 
 | 項目 | キー | デフォルト値 | 説明 |
 | --- | --- | --- | --- |
-| 接続方式 | `google_agent_search_mode` | `lite` | `lite`（API キー）/ `standard`（サービスアカウント） |
-| プロジェクト ID | `google_agent_search_project_id` | | 必須 |
-| アプリ（エンジン）ID | `google_agent_search_engine_id` | | 必須 |
-| ロケーション | `google_agent_search_location` | `global` | `global` / `us` / `eu`。アプリを作った場所に合わせる |
-| サービング設定 | `google_agent_search_serving_config` | `default_search` | |
-| API キー | `google_agent_search_api_key` | | lite で必須 |
-| サービスアカウントキーのパス | `google_agent_search_service_account_path` | | standard で必須 |
-| キャッシュ時間（秒） | `google_agent_search_cache_ttl` | `0` | 0〜86400。0 はキャッシュしない |
-| タイムアウト（秒） | `google_agent_search_timeout` | `10` | 1〜60 |
+| 接続方式 | `google_site_search_mode` | `lite` | `lite`（API キー）/ `standard`（サービスアカウント） |
+| プロジェクト ID | `google_site_search_project_id` | | 必須 |
+| アプリ（エンジン）ID | `google_site_search_engine_id` | | 必須 |
+| ロケーション | `google_site_search_location` | `global` | `global` / `us` / `eu`。アプリを作った場所に合わせる |
+| サービング設定 | `google_site_search_serving_config` | `default_search` | |
+| API キー | `google_site_search_api_key` | | lite で必須 |
+| サービスアカウントキーのパス | `google_site_search_service_account_path` | | standard で必須 |
+| キャッシュ時間（秒） | `google_site_search_cache_ttl` | `0` | 0〜86400。0 はキャッシュしない |
+| タイムアウト（秒） | `google_site_search_timeout` | `10` | 1〜60 |
 
 ### モジュール ID の「表示設定」
 
-空欄の項目はデフォルト値になります。モジュール ID を付けずに置いたモジュール（id の無い `BEGIN_MODULE GoogleAgentSearch` や、id を渡さない `module('V2_GoogleAgentSearch')`）は、すべてデフォルト値で検索します。条件を変えたいときはモジュール ID を作ります。ルールごとのモジュール ID の設定にも対応します。
+空欄の項目はデフォルト値になります。モジュール ID を付けずに置いたモジュール（id の無い `BEGIN_MODULE GoogleSiteSearch` や、id を渡さない `module('V2_GoogleSiteSearch')`）は、すべてデフォルト値で検索します。条件を変えたいときはモジュール ID を作ります。ルールごとのモジュール ID の設定にも対応します。
 
 「条件設定」のキーワードは**グローバル**にします。ローカルのままだと、URL のキーワードではなくモジュール ID に固定したキーワード（空欄）で検索するため、何も表示されません。このモジュールが使う引数はキーワードだけなので、モジュール ID の編集画面では、それ以外の引数の欄がグレーになります。
 
 | 項目 | キー | デフォルト値 | 説明 |
 | --- | --- | --- | --- |
-| 1 ページの件数 | `google_agent_search_page_size` | `10` | 1〜25（Google の基本インデックスの上限） |
-| 最大ページ数 | `google_agent_search_max_pages` | `10` | 1〜100。これより先のページへのリンクを出さない |
-| スペル訂正 | `google_agent_search_spell_correction` | `auto` | `auto`（訂正して検索）/ `suggestion`（提案のみ）/ `off` |
-| SafeSearch | `google_agent_search_safe_search` | `off` | `on` で有効 |
-| 国コード | `google_agent_search_country_code` | | 2 文字（例: `jp`） |
+| 1 ページの件数 | `google_site_search_page_size` | `10` | 1〜25（Google の基本インデックスの上限） |
+| 最大ページ数 | `google_site_search_max_pages` | `10` | 1〜100。これより先のページへのリンクを出さない |
+| スペル訂正 | `google_site_search_spell_correction` | `auto` | `auto`（訂正して検索）/ `suggestion`（提案のみ）/ `off` |
+| SafeSearch | `google_site_search_safe_search` | `off` | `on` で有効 |
+| 国コード | `google_site_search_country_code` | | 2 文字（例: `jp`） |
 
 ## テンプレートの移行
 
 ### 標準テンプレート
 
-`Json_2Tpl` を `GoogleAgentSearch` に書き換えます。モジュール ID に設定していた API の URL は不要になります。キーワードは URL コンテキスト（`%{KEYWORD}`）またはクエリ文字列の `keyword`、ページはクエリ文字列の `start` から読みます。
+`Json_2Tpl` を `GoogleSiteSearch` に書き換えます。モジュール ID に設定していた API の URL は不要になります。キーワードは URL コンテキスト（`%{KEYWORD}`）またはクエリ文字列の `keyword`、ページはクエリ文字列の `start` から読みます。
 
 ```html
 <form action="%{BLOG_URL}search/" method="get">
@@ -114,7 +114,7 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
   <button type="submit">検索</button>
 </form>
 
-<!-- BEGIN_MODULE GoogleAgentSearch -->
+<!-- BEGIN_MODULE GoogleSiteSearch -->
 
 <!-- BEGIN error -->
 <p>検索に失敗しました。時間をおいてお試しください。（{code}）</p>
@@ -160,7 +160,7 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 <!-- END pages:loop -->
 <!-- END pager -->
 
-<!-- END_MODULE GoogleAgentSearch -->
+<!-- END_MODULE GoogleSiteSearch -->
 ```
 
 旧テンプレートとの違い:
@@ -175,7 +175,7 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 ### Twig テンプレート
 
 ```twig
-{% set search = module('V2_GoogleAgentSearch') %}
+{% set search = module('V2_GoogleSiteSearch') %}
 
 {% if search.searchStatus == 'error' %}
   <p>検索に失敗しました。（{{ search.error.code }}）</p>
@@ -260,7 +260,7 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 
 ## アンインストール
 
-アンインストールすると、全ブログの設定（`google_agent_search_` で始まるコンフィグ）を削除します。テーブルは作りません。
+アンインストールすると、全ブログの設定（`google_site_search_` で始まるコンフィグ）を削除します。テーブルは作りません。
 
 ## 未実装・未確認の事項
 
@@ -270,18 +270,18 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
   - 深いページの `offset` の上限（最大ページ数のデフォルト値 10 の妥当性。2 ページ目の `offset` は確認済み）
   - `userPseudoId` を固定値にしたときの動作と品質への影響
 - **確認済み**（2026-12-10、standard モード・基本インデックス・developer.a-blogcms.jp）: 応答の項目名（`derivedStructData` の `title` / `htmlTitle` / `link` / `displayLink` / `snippets`）、件数、ページ送り、スペル訂正の提案、モジュール ID ごとの件数
-- **確認済み**（2026-12-16、lite モード・基本インデックス・developer.a-blogcms.jp）: 検索結果、件数、0 件、ページ送り、スペル訂正、`pagemap.metatags`、`V2_GoogleAgentSearch` のモジュール ID の件数
+- **確認済み**（2026-12-16、lite モード・基本インデックス・developer.a-blogcms.jp）: 検索結果、件数、0 件、ページ送り、スペル訂正、`pagemap.metatags`、`V2_GoogleSiteSearch` のモジュール ID の件数
 
 ## 開発
 
-`src/` が本体で、`extension/plugins/GoogleAgentSearch/` に置きます（同梱の `docker-compose.yml` はマウントしています）。
+`src/` が本体で、`extension/plugins/GoogleSiteSearch/` に置きます（同梱の `docker-compose.yml` はマウントしています）。
 
 ```
 src/
 ├── ServiceProvider.php          # 設定ページ・モジュール選択肢・表示設定・JS の登録、アンインストール
 ├── assets/module-edit.js        # モジュール ID の編集画面に、使う引数（キーワード）を登録する
-├── GET/GoogleAgentSearch.php    # 標準テンプレート用モジュール
-├── Modules/Get/V2/GoogleAgentSearch.php  # Twig 用モジュール
+├── GET/GoogleSiteSearch.php    # 標準テンプレート用モジュール
+├── Modules/Get/V2/GoogleSiteSearch.php  # Twig 用モジュール
 ├── Services/                    # 検索の本体（単体テストの対象）
 │   ├── SearchRunner.php         # a-blog cms のグローバル状態に触れる入口
 │   ├── SearchService.php        # キャッシュとエラーの扱い
@@ -311,7 +311,7 @@ PHPStan の `scanDirectories` と PHPUnit の `ACMS_ROOT` は、a-blog cms 本�
 バージョンは `src/ServiceProvider.php` の `$version` で管理し、Git のタグとそろえます。
 
 ```bash
-composer package             # build/GoogleAgentSearch.zip を作る
+composer package             # build/GoogleSiteSearch.zip を作る
 composer release:patch       # バージョンを上げてコミット・タグ付け（minor / major もある）
 git push --follow-tags       # release.yml がテストに通ったことを確かめ、zip を GitHub Release に公開
 ```

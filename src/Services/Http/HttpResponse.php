@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Services\Http;
+namespace Acms\Plugins\GoogleSiteSearch\Services\Http;
 
 final class HttpResponse
 {

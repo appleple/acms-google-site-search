@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Services\Driver;
+namespace Acms\Plugins\GoogleSiteSearch\Services\Driver;
 
-use Acms\Plugins\GoogleAgentSearch\Services\Http\HttpClient;
-use Acms\Plugins\GoogleAgentSearch\Services\Settings;
+use Acms\Plugins\GoogleSiteSearch\Services\Http\HttpClient;
+use Acms\Plugins\GoogleSiteSearch\Services\Settings;
 
 /**
  * searchLite（API キー認証。公開ウェブサイトのデータストア専用）。

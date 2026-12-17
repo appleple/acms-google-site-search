@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Services\Auth;
+namespace Acms\Plugins\GoogleSiteSearch\Services\Auth;
 
-use Acms\Plugins\GoogleAgentSearch\Services\SearchException;
-use Acms\Plugins\GoogleAgentSearch\Services\Settings;
+use Acms\Plugins\GoogleSiteSearch\Services\SearchException;
+use Acms\Plugins\GoogleSiteSearch\Services\Settings;
 
 interface AccessTokenProvider
 {

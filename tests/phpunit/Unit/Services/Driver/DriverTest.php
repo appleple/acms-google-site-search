@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Tests\Unit\Services\Driver;
+namespace Acms\Plugins\GoogleSiteSearch\Tests\Unit\Services\Driver;
 
-use Acms\Plugins\GoogleAgentSearch\Services\Auth\AccessTokenProvider;
-use Acms\Plugins\GoogleAgentSearch\Services\Driver\LiteDriver;
-use Acms\Plugins\GoogleAgentSearch\Services\Driver\StandardDriver;
-use Acms\Plugins\GoogleAgentSearch\Services\Http\HttpResponse;
-use Acms\Plugins\GoogleAgentSearch\Services\SearchException;
-use Acms\Plugins\GoogleAgentSearch\Services\Settings;
-use Acms\Plugins\GoogleAgentSearch\Tests\Unit\Doubles\FakeHttpClient;
+use Acms\Plugins\GoogleSiteSearch\Services\Auth\AccessTokenProvider;
+use Acms\Plugins\GoogleSiteSearch\Services\Driver\LiteDriver;
+use Acms\Plugins\GoogleSiteSearch\Services\Driver\StandardDriver;
+use Acms\Plugins\GoogleSiteSearch\Services\Http\HttpResponse;
+use Acms\Plugins\GoogleSiteSearch\Services\SearchException;
+use Acms\Plugins\GoogleSiteSearch\Services\Settings;
+use Acms\Plugins\GoogleSiteSearch\Tests\Unit\Doubles\FakeHttpClient;
 use Acms\TestingFramework\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -20,13 +20,13 @@ final class DriverTest extends TestCase
     private function settings(string $mode = 'lite', string $location = ''): Settings
     {
         $values = [
-            'google_agent_search_location' => $location,
-            'google_agent_search_mode' => $mode,
-            'google_agent_search_project_id' => 'p',
-            'google_agent_search_engine_id' => 'e',
-            'google_agent_search_api_key' => 'key with/slash',
-            'google_agent_search_service_account_path' => '/secret/sa.json',
-            'google_agent_search_timeout' => '5',
+            'google_site_search_location' => $location,
+            'google_site_search_mode' => $mode,
+            'google_site_search_project_id' => 'p',
+            'google_site_search_engine_id' => 'e',
+            'google_site_search_api_key' => 'key with/slash',
+            'google_site_search_service_account_path' => '/secret/sa.json',
+            'google_site_search_timeout' => '5',
         ];
 
         return Settings::fromConfig(static fn (string $key): string => $values[$key] ?? '');

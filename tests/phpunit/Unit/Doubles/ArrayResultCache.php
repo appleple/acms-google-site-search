@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Tests\Unit\Doubles;
+namespace Acms\Plugins\GoogleSiteSearch\Tests\Unit\Doubles;
 
-use Acms\Plugins\GoogleAgentSearch\Services\Cache\ResultCache;
+use Acms\Plugins\GoogleSiteSearch\Services\Cache\ResultCache;
 
 final class ArrayResultCache implements ResultCache
 {

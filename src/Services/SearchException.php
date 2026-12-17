@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Services;
+namespace Acms\Plugins\GoogleSiteSearch\Services;
 
 use RuntimeException;
 use Throwable;

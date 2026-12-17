@@ -1,9 +1,9 @@
 <?php
 
-namespace Acms\Plugins\GoogleAgentSearch;
+namespace Acms\Plugins\GoogleSiteSearch;
 
 use ACMS_App;
-use Acms\Plugins\GoogleAgentSearch\Services\Settings;
+use Acms\Plugins\GoogleSiteSearch\Services\Settings;
 use Acms\Services\Common\InjectTemplate;
 use Acms\Services\Facades\Twig;
 use RuntimeException;
@@ -29,7 +29,7 @@ class ServiceProvider extends ACMS_App
     /**
      * @var string
      */
-    public $name = 'Google Agent Search';
+    public $name = 'Google Site Search';
 
     /**
      * @var string
@@ -44,7 +44,7 @@ class ServiceProvider extends ACMS_App
     /**
      * @var false|string
      */
-    public $menu = 'google_agent_search_index';
+    public $menu = 'google_site_search_index';
 
     /**
      * @var string
@@ -61,17 +61,17 @@ class ServiceProvider extends ACMS_App
         }
 
         $inject = InjectTemplate::singleton();
-        $inject->add('admin-module-select', PLUGIN_DIR . 'GoogleAgentSearch/template/admin/module/select.html');
+        $inject->add('admin-module-select', PLUGIN_DIR . 'GoogleSiteSearch/template/admin/module/select.html');
         // 表示の条件はモジュール ID の設定（モジュールの編集画面の「表示設定」）で決める。空欄の項目はデフォルト値になる。
         // Why not モジュールごとにファイルを分ける: 標準テンプレート用と Twig 用は出力の書き方だけが違い、設定項目は同じため。
-        foreach (['GoogleAgentSearch', 'V2_GoogleAgentSearch'] as $moduleName) {
-            $inject->add('admin-module-config-' . $moduleName, PLUGIN_DIR . 'GoogleAgentSearch/template/admin/module/config/GoogleAgentSearch.html');
+        foreach (['GoogleSiteSearch', 'V2_GoogleSiteSearch'] as $moduleName) {
+            $inject->add('admin-module-config-' . $moduleName, PLUGIN_DIR . 'GoogleSiteSearch/template/admin/module/config/GoogleSiteSearch.html');
         }
 
         // モジュール ID の編集画面では、使う引数（キーワードだけ）を本体の引数ガイダンスに登録する JS を読み込む。
         // Why not admin-module-config-*: 「表示設定」タブは新規作成の画面に出ないため（本体の admin/module/edit.html）。
         if (defined('ADMIN') && ADMIN === 'module_edit') {
-            $scriptUrl = '/' . DIR_OFFSET . ltrim(PLUGIN_DIR, '/') . 'GoogleAgentSearch/assets/module-edit.js?v=' . rawurlencode($this->version);
+            $scriptUrl = '/' . DIR_OFFSET . ltrim(PLUGIN_DIR, '/') . 'GoogleSiteSearch/assets/module-edit.js?v=' . rawurlencode($this->version);
             $inject->add('admin-main', static function () use ($scriptUrl): string {
                 return '<script src="' . htmlspecialchars($scriptUrl, ENT_QUOTES, 'UTF-8') . '" defer></script>';
             });
@@ -79,16 +79,16 @@ class ServiceProvider extends ACMS_App
 
         // 設定ページは自分の画面のときだけ、管理者にだけ差し込む（差し込んだテンプレートの描画では権限が確かめられないため）。
         if (defined('ADMIN') && ADMIN === 'app_' . $this->menu && sessionWithAdministration()) {
-            Twig::addTemplatePath(PLUGIN_LIB_DIR . 'GoogleAgentSearch/template', 'google_agent_search');
+            Twig::addTemplatePath(PLUGIN_LIB_DIR . 'GoogleSiteSearch/template', 'google_site_search');
             $inject->add('admin-main', static function (): string {
-                return Twig::renderTemplate('@google_agent_search/admin/main.twig', [
+                return Twig::renderTemplate('@google_site_search/admin/main.twig', [
                     'envApiKey' => self::envIsSet(Settings::ENV_API_KEY),
                     'envServiceAccountPath' => self::envIsSet(Settings::ENV_SERVICE_ACCOUNT_PATH),
                     // 変数表・スニペットはプラグインに同梱した静的な HTML をポップアップで開く。
-                    'acmsCodeUrl' => '/' . DIR_OFFSET . ltrim(PLUGIN_DIR, '/') . 'GoogleAgentSearch/template/acms-code/',
+                    'acmsCodeUrl' => '/' . DIR_OFFSET . ltrim(PLUGIN_DIR, '/') . 'GoogleSiteSearch/template/acms-code/',
                 ]);
             });
-            $inject->add('admin-topicpath', PLUGIN_DIR . 'GoogleAgentSearch/template/admin/topicpath.html');
+            $inject->add('admin-topicpath', PLUGIN_DIR . 'GoogleSiteSearch/template/admin/topicpath.html');
         }
     }
 
@@ -100,7 +100,7 @@ class ServiceProvider extends ACMS_App
         if (self::isSupportedVersion()) {
             return true;
         }
-        \AcmsLogger::notice('GoogleAgentSearch: a-blog cms Ver. ' . self::MIN_ACMS_VERSION . ' 以上が必要です', [
+        \AcmsLogger::notice('GoogleSiteSearch: a-blog cms Ver. ' . self::MIN_ACMS_VERSION . ' 以上が必要です', [
             'version' => defined('VERSION') ? VERSION : '',
         ]);
 
@@ -117,7 +117,7 @@ class ServiceProvider extends ACMS_App
     }
 
     /**
-     * 設定ページで保存したコンフィグ（google_agent_search_ で始まるキー）を全ブログ分消す。
+     * 設定ページで保存したコンフィグ（google_site_search_ で始まるキー）を全ブログ分消す。
      *
      * @return void
      */
@@ -127,10 +127,10 @@ class ServiceProvider extends ACMS_App
             $sql = \SQL::newDelete('config');
             $sql->addWhereOpr('config_key', Settings::CONFIG_PREFIX . '%', 'LIKE');
             if (\DB::query($sql->get(dsn()), 'exec') === false) {
-                throw new RuntimeException('GoogleAgentSearch: 設定の削除に失敗しました');
+                throw new RuntimeException('GoogleSiteSearch: 設定の削除に失敗しました');
             }
         } catch (Throwable $e) {
-            throw new RuntimeException('GoogleAgentSearch: 設定の削除に失敗しました', 0, $e);
+            throw new RuntimeException('GoogleSiteSearch: 設定の削除に失敗しました', 0, $e);
         }
     }
 
@@ -140,7 +140,7 @@ class ServiceProvider extends ACMS_App
     public function update()
     {
         if (!self::isSupportedVersion()) {
-            throw new RuntimeException('GoogleAgentSearch: a-blog cms Ver. ' . self::MIN_ACMS_VERSION . ' 以上が必要です');
+            throw new RuntimeException('GoogleSiteSearch: a-blog cms Ver. ' . self::MIN_ACMS_VERSION . ' 以上が必要です');
         }
 
         return true;

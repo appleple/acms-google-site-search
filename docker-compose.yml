@@ -15,7 +15,7 @@ services:
     volumes:
       # Production code lives in src/, which is deployed as the plugin itself.
       # Adjust the target path to match the layout of the all-in-one image.
-      - ./src:/var/www/html/extension/plugins/GoogleAgentSearch
+      - ./src:/var/www/html/extension/plugins/GoogleSiteSearch
       # The whole repository (composer.json, tests/, src/) — run composer & tests from here.
       - .:/workspace
     depends_on:

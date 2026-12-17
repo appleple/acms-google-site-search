@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Tests\Unit\Doubles;
+namespace Acms\Plugins\GoogleSiteSearch\Tests\Unit\Doubles;
 
-use Acms\Plugins\GoogleAgentSearch\Services\Driver\SearchDriver;
-use Acms\Plugins\GoogleAgentSearch\Services\SearchException;
-use Acms\Plugins\GoogleAgentSearch\Services\Settings;
+use Acms\Plugins\GoogleSiteSearch\Services\Driver\SearchDriver;
+use Acms\Plugins\GoogleSiteSearch\Services\SearchException;
+use Acms\Plugins\GoogleSiteSearch\Services\Settings;
 
 /**
  * 受け取ったボディを記録し、決めておいた応答を返すか例外を投げる。

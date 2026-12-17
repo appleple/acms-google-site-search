@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Services\Http;
+namespace Acms\Plugins\GoogleSiteSearch\Services\Http;
 
-use Acms\Plugins\GoogleAgentSearch\Services\SearchException;
+use Acms\Plugins\GoogleSiteSearch\Services\SearchException;
 
 interface HttpClient
 {

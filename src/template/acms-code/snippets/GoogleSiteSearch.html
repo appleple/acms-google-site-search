@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="src/snippets.css" />
 <script src="src/snippets.js"></script>
-<title>GoogleAgentSearch</title>
+<title>GoogleSiteSearch</title>
 </head>
 <body>
-<h1>GoogleAgentSearch</h1>
+<h1>GoogleSiteSearch</h1>
 <textarea>
 &lt;form action="%{BLOG_URL}search/" method="get"&gt;
   &lt;input type="text" name="keyword" value="%{KEYWORD}"&gt;
   &lt;button type="submit"&gt;検索&lt;/button&gt;
 &lt;/form&gt;
 
-&lt;!-- BEGIN_MODULE GoogleAgentSearch --&gt;
+&lt;!-- BEGIN_MODULE GoogleSiteSearch --&gt;
 
 &lt;!-- BEGIN error --&gt;
 &lt;p&gt;検索に失敗しました。時間をおいてお試しください。（{code}）&lt;/p&gt;
@@ -61,7 +61,7 @@
 &lt;!-- END pages:loop --&gt;
 &lt;!-- END pager --&gt;
 
-&lt;!-- END_MODULE GoogleAgentSearch --&gt;
+&lt;!-- END_MODULE GoogleSiteSearch --&gt;
 </textarea>
 </body>
 </html>

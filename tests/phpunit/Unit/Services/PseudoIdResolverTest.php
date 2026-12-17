@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Tests\Unit\Services;
+namespace Acms\Plugins\GoogleSiteSearch\Tests\Unit\Services;
 
-use Acms\Plugins\GoogleAgentSearch\Services\PseudoIdResolver;
+use Acms\Plugins\GoogleSiteSearch\Services\PseudoIdResolver;
 use Acms\TestingFramework\TestCase;
 use PHPUnit\Framework\Attributes\Test;
 

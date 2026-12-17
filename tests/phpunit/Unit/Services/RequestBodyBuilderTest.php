@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Tests\Unit\Services;
+namespace Acms\Plugins\GoogleSiteSearch\Tests\Unit\Services;
 
-use Acms\Plugins\GoogleAgentSearch\Services\RequestBodyBuilder;
-use Acms\Plugins\GoogleAgentSearch\Services\SearchQuery;
-use Acms\Plugins\GoogleAgentSearch\Services\Settings;
+use Acms\Plugins\GoogleSiteSearch\Services\RequestBodyBuilder;
+use Acms\Plugins\GoogleSiteSearch\Services\SearchQuery;
+use Acms\Plugins\GoogleSiteSearch\Services\Settings;
 use Acms\TestingFramework\TestCase;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -18,9 +18,9 @@ final class RequestBodyBuilderTest extends TestCase
     private function settings(array $overrides = []): Settings
     {
         $values = $overrides + [
-            'google_agent_search_project_id' => 'p',
-            'google_agent_search_engine_id' => 'e',
-            'google_agent_search_api_key' => 'k',
+            'google_site_search_project_id' => 'p',
+            'google_site_search_engine_id' => 'e',
+            'google_site_search_api_key' => 'k',
         ];
 
         return Settings::fromConfig(static fn (string $key): string => $values[$key] ?? '');
@@ -60,9 +60,9 @@ final class RequestBodyBuilderTest extends TestCase
     {
         $body = (new RequestBodyBuilder())->build(
             $this->settings([
-                'google_agent_search_safe_search' => 'on',
-                'google_agent_search_country_code' => 'jp',
-                'google_agent_search_page_size' => '20',
+                'google_site_search_safe_search' => 'on',
+                'google_site_search_country_code' => 'jp',
+                'google_site_search_page_size' => '20',
             ]),
             new SearchQuery('q', 1, 'u')
         );
@@ -78,11 +78,11 @@ final class RequestBodyBuilderTest extends TestCase
         $builder = new RequestBodyBuilder();
 
         $suggestion = $builder->build(
-            $this->settings(['google_agent_search_spell_correction' => 'suggestion']),
+            $this->settings(['google_site_search_spell_correction' => 'suggestion']),
             new SearchQuery('q', 1, 'u')
         );
         $off = $builder->build(
-            $this->settings(['google_agent_search_spell_correction' => 'off']),
+            $this->settings(['google_site_search_spell_correction' => 'off']),
             new SearchQuery('q', 1, 'u')
         );
 

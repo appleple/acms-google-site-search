@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Services\Auth;
+namespace Acms\Plugins\GoogleSiteSearch\Services\Auth;
 
-use Acms\Plugins\GoogleAgentSearch\Services\Cache\ResultCache;
-use Acms\Plugins\GoogleAgentSearch\Services\SearchException;
-use Acms\Plugins\GoogleAgentSearch\Services\Settings;
+use Acms\Plugins\GoogleSiteSearch\Services\Cache\ResultCache;
+use Acms\Plugins\GoogleSiteSearch\Services\SearchException;
+use Acms\Plugins\GoogleSiteSearch\Services\Settings;
 use Closure;
 use Google\Auth\Credentials\ServiceAccountCredentials;
 use Google\Auth\HttpHandler\HttpHandlerFactory;
@@ -39,7 +39,7 @@ final class ServiceAccountTokenProvider implements AccessTokenProvider
     public function token(Settings $settings): string
     {
         $key = $this->readKey($settings->serviceAccountPath);
-        $cacheKey = 'google_agent_search_token_' . hash('sha256', $settings->serviceAccountPath . "\n" . $key['client_email']);
+        $cacheKey = 'google_site_search_token_' . hash('sha256', $settings->serviceAccountPath . "\n" . $key['client_email']);
         $now = ($this->now)();
 
         $cached = $this->cache->get($cacheKey);

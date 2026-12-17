@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Services;
+namespace Acms\Plugins\GoogleSiteSearch\Services;
 
-use Acms\Plugins\GoogleAgentSearch\Services\Cache\ResultCache;
-use Acms\Plugins\GoogleAgentSearch\Services\Driver\SearchDriver;
+use Acms\Plugins\GoogleSiteSearch\Services\Cache\ResultCache;
+use Acms\Plugins\GoogleSiteSearch\Services\Driver\SearchDriver;
 use Closure;
 
 /**
@@ -45,7 +45,7 @@ final class SearchService
         if ($problems !== []) {
             return $this->failure($query, new SearchException(
                 SearchException::CONFIG_ERROR,
-                'Google Agent Search の設定が足りません',
+                'Google Site Search の設定が足りません',
                 0,
                 '',
                 ['problems' => $problems]
@@ -104,7 +104,7 @@ final class SearchService
     {
         unset($body['userPseudoId']);
 
-        return 'google_agent_search_result_' . hash('sha256', implode("\n", [
+        return 'google_site_search_result_' . hash('sha256', implode("\n", [
             $settings->mode,
             $settings->apiKey,
             $settings->serviceAccountPath,

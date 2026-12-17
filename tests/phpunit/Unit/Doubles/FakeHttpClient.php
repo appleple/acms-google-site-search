@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Tests\Unit\Doubles;
+namespace Acms\Plugins\GoogleSiteSearch\Tests\Unit\Doubles;
 
-use Acms\Plugins\GoogleAgentSearch\Services\Http\HttpClient;
-use Acms\Plugins\GoogleAgentSearch\Services\Http\HttpResponse;
+use Acms\Plugins\GoogleSiteSearch\Services\Http\HttpClient;
+use Acms\Plugins\GoogleSiteSearch\Services\Http\HttpResponse;
 
 /**
  * 送られたリクエストを記録し、決めておいた応答を返す。

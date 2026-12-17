@@ -49,7 +49,7 @@ final class Packager
     }
 
     /**
-     * Derive the plugin folder name (e.g. "GoogleAgentSearch") from the composer.json in the project root.
+     * Derive the plugin folder name (e.g. "GoogleSiteSearch") from the composer.json in the project root.
      */
     public function pluginName(): string
     {
@@ -89,7 +89,7 @@ final class Packager
      * composer.json `extra.acms-plugin-tools` (default "{pluginName}"). Placeholders:
      *   {pluginName} – plugin/folder name (from autoload.psr-4)
      *   {version}    – current $version from src/ServiceProvider.php
-     * e.g. "{pluginName}v{version}" → "GoogleAgentSearchv1.2.3". Keeping the version in the name helps when
+     * e.g. "{pluginName}v{version}" → "GoogleSiteSearchv1.2.3". Keeping the version in the name helps when
      * the artifact is downloaded and distributed by hand; add more placeholders here as needed.
      */
     public function zipBaseName(): string

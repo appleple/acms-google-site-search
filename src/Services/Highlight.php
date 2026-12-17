@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Services;
+namespace Acms\Plugins\GoogleSiteSearch\Services;
 
 /**
  * Google が返すハイライト付きの文字列（一致語が <b> で囲まれ、文字参照でエスケープ済み）を、

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Services;
+namespace Acms\Plugins\GoogleSiteSearch\Services;
 
 /**
  * 検索の結果。テンプレートに渡す変数と、ログに残すための失敗を持つ。

@@ -1,5 +1,5 @@
 {#
-  Google Agent Search の設定画面。
+  Google Site Search の設定画面。
 
   - 保存は本体の ACMS_POST_Config に任せる（保存するキーを config[] で宣言する）。
   - 描画した HTML は差し込むときに標準テンプレートエンジンを通るため、説明文に波括弧を書かない。
@@ -36,7 +36,7 @@
     @include("/admin/topicpath.html")
   </div>
   <div>
-    <h1 class="acms-admin-admin-title js-dialog-title">Google Agent Search</h1>
+    <h1 class="acms-admin-admin-title js-dialog-title">Google Site Search</h1>
   </div>
 </header>
 
@@ -44,7 +44,7 @@
 <div class="acms-admin-alert acms-admin-alert-icon acms-admin-alert-info">
   <span class="acms-admin-alert-icon-before acms-admin-icon-news"></span>
   <button type="button" class="js-acms-alert-close acms-admin-alert-icon-after" aria-label="アラートを閉じる">×</button>
-  Google Agent Search の設定を保存しました
+  Google Site Search の設定を保存しました
 </div>
 {% endif %}
 
@@ -71,52 +71,52 @@
   <h3 class="acms-admin-admin-title2">検索アプリ</h3>
   <table class="adminTable acms-admin-table-admin-edit">
 
-      {{ form.row_start('google_agent_search_mode', '認証の方式', 'API キーは公開ウェブサイトのデータストア専用です。サービスアカウントは OAuth で認証します。') }}
-        <select id="google_agent_search_mode" name="google_agent_search_mode" class="acms-admin-form-width-medium">
-          <option value="lite" {{ config.selected('google_agent_search_mode', 'lite') }}>API キー（searchLite）</option>
-          <option value="standard" {{ config.selected('google_agent_search_mode', 'standard') }}>サービスアカウント（search）</option>
+      {{ form.row_start('google_site_search_mode', '認証の方式', 'API キーは公開ウェブサイトのデータストア専用です。サービスアカウントは OAuth で認証します。') }}
+        <select id="google_site_search_mode" name="google_site_search_mode" class="acms-admin-form-width-medium">
+          <option value="lite" {{ config.selected('google_site_search_mode', 'lite') }}>API キー（searchLite）</option>
+          <option value="standard" {{ config.selected('google_site_search_mode', 'standard') }}>サービスアカウント（search）</option>
         </select>
-        <input type="hidden" name="config[]" value="google_agent_search_mode" />
-        <input type="hidden" name="google_agent_search_mode:validator#in" value="lite,standard" id="validator-google_agent_search_mode-in" />
+        <input type="hidden" name="config[]" value="google_site_search_mode" />
+        <input type="hidden" name="google_site_search_mode:validator#in" value="lite,standard" id="validator-google_site_search_mode-in" />
       {{ form.row_end() }}
 
-      {{ form.row_start('google_agent_search_project_id', 'プロジェクト ID', 'Google Cloud のプロジェクト ID') }}
-        <input id="google_agent_search_project_id" type="text" name="google_agent_search_project_id" value="{{ config.get('google_agent_search_project_id') }}" class="acms-admin-form-width-medium" />
-        <input type="hidden" name="config[]" value="google_agent_search_project_id" />
-        <input type="hidden" name="google_agent_search_project_id:validator#required" value="true" id="validator-google_agent_search_project_id-required" />
-        <input type="hidden" name="google_agent_search_project_id:validator#regex" value="^[A-Za-z0-9_-]+$" id="validator-google_agent_search_project_id-regex" />
+      {{ form.row_start('google_site_search_project_id', 'プロジェクト ID', 'Google Cloud のプロジェクト ID') }}
+        <input id="google_site_search_project_id" type="text" name="google_site_search_project_id" value="{{ config.get('google_site_search_project_id') }}" class="acms-admin-form-width-medium" />
+        <input type="hidden" name="config[]" value="google_site_search_project_id" />
+        <input type="hidden" name="google_site_search_project_id:validator#required" value="true" id="validator-google_site_search_project_id-required" />
+        <input type="hidden" name="google_site_search_project_id:validator#regex" value="^[A-Za-z0-9_-]+$" id="validator-google_site_search_project_id-regex" />
         <div role="alert" aria-live="assertive">
-          {{ form.error(config, 'google_agent_search_project_id', 'required', 'プロジェクト ID を入力してください。') }}
-          {{ form.error(config, 'google_agent_search_project_id', 'regex', '英数字・ハイフン・アンダースコアで入力してください。') }}
+          {{ form.error(config, 'google_site_search_project_id', 'required', 'プロジェクト ID を入力してください。') }}
+          {{ form.error(config, 'google_site_search_project_id', 'regex', '英数字・ハイフン・アンダースコアで入力してください。') }}
         </div>
       {{ form.row_end() }}
 
-      {{ form.row_start('google_agent_search_engine_id', 'アプリ ID', 'AI Applications のアプリ（エンジン）の ID') }}
-        <input id="google_agent_search_engine_id" type="text" name="google_agent_search_engine_id" value="{{ config.get('google_agent_search_engine_id') }}" class="acms-admin-form-width-medium" />
-        <input type="hidden" name="config[]" value="google_agent_search_engine_id" />
-        <input type="hidden" name="google_agent_search_engine_id:validator#required" value="true" id="validator-google_agent_search_engine_id-required" />
-        <input type="hidden" name="google_agent_search_engine_id:validator#regex" value="^[A-Za-z0-9_-]+$" id="validator-google_agent_search_engine_id-regex" />
+      {{ form.row_start('google_site_search_engine_id', 'アプリ ID', 'AI Applications のアプリ（エンジン）の ID') }}
+        <input id="google_site_search_engine_id" type="text" name="google_site_search_engine_id" value="{{ config.get('google_site_search_engine_id') }}" class="acms-admin-form-width-medium" />
+        <input type="hidden" name="config[]" value="google_site_search_engine_id" />
+        <input type="hidden" name="google_site_search_engine_id:validator#required" value="true" id="validator-google_site_search_engine_id-required" />
+        <input type="hidden" name="google_site_search_engine_id:validator#regex" value="^[A-Za-z0-9_-]+$" id="validator-google_site_search_engine_id-regex" />
         <div role="alert" aria-live="assertive">
-          {{ form.error(config, 'google_agent_search_engine_id', 'required', 'アプリ ID を入力してください。') }}
-          {{ form.error(config, 'google_agent_search_engine_id', 'regex', '英数字・ハイフン・アンダースコアで入力してください。') }}
+          {{ form.error(config, 'google_site_search_engine_id', 'required', 'アプリ ID を入力してください。') }}
+          {{ form.error(config, 'google_site_search_engine_id', 'regex', '英数字・ハイフン・アンダースコアで入力してください。') }}
         </div>
       {{ form.row_end() }}
 
-      {{ form.row_start('google_agent_search_location', 'ロケーション', 'アプリを作った場所（global / us / eu）。空欄なら global') }}
-        <input id="google_agent_search_location" type="text" name="google_agent_search_location" value="{{ config.get('google_agent_search_location') }}" placeholder="global" class="acms-admin-form-width-medium" />
-        <input type="hidden" name="config[]" value="google_agent_search_location" />
-        <input type="hidden" name="google_agent_search_location:validator#regex" value="^[A-Za-z0-9_-]*$" id="validator-google_agent_search_location-regex" />
+      {{ form.row_start('google_site_search_location', 'ロケーション', 'アプリを作った場所（global / us / eu）。空欄なら global') }}
+        <input id="google_site_search_location" type="text" name="google_site_search_location" value="{{ config.get('google_site_search_location') }}" placeholder="global" class="acms-admin-form-width-medium" />
+        <input type="hidden" name="config[]" value="google_site_search_location" />
+        <input type="hidden" name="google_site_search_location:validator#regex" value="^[A-Za-z0-9_-]*$" id="validator-google_site_search_location-regex" />
         <div role="alert" aria-live="assertive">
-          {{ form.error(config, 'google_agent_search_location', 'regex', '英数字・ハイフン・アンダースコアで入力してください。') }}
+          {{ form.error(config, 'google_site_search_location', 'regex', '英数字・ハイフン・アンダースコアで入力してください。') }}
         </div>
       {{ form.row_end() }}
 
-      {{ form.row_start('google_agent_search_serving_config', 'serving config', '空欄なら default_search') }}
-        <input id="google_agent_search_serving_config" type="text" name="google_agent_search_serving_config" value="{{ config.get('google_agent_search_serving_config') }}" placeholder="default_search" class="acms-admin-form-width-medium" />
-        <input type="hidden" name="config[]" value="google_agent_search_serving_config" />
-        <input type="hidden" name="google_agent_search_serving_config:validator#regex" value="^[A-Za-z0-9_-]*$" id="validator-google_agent_search_serving_config-regex" />
+      {{ form.row_start('google_site_search_serving_config', 'serving config', '空欄なら default_search') }}
+        <input id="google_site_search_serving_config" type="text" name="google_site_search_serving_config" value="{{ config.get('google_site_search_serving_config') }}" placeholder="default_search" class="acms-admin-form-width-medium" />
+        <input type="hidden" name="config[]" value="google_site_search_serving_config" />
+        <input type="hidden" name="google_site_search_serving_config:validator#regex" value="^[A-Za-z0-9_-]*$" id="validator-google_site_search_serving_config-regex" />
         <div role="alert" aria-live="assertive">
-          {{ form.error(config, 'google_agent_search_serving_config', 'regex', '英数字・ハイフン・アンダースコアで入力してください。') }}
+          {{ form.error(config, 'google_site_search_serving_config', 'regex', '英数字・ハイフン・アンダースコアで入力してください。') }}
         </div>
       {{ form.row_end() }}
   </table>
@@ -124,21 +124,21 @@
   <h3 class="acms-admin-admin-title2">認証情報</h3>
   <table class="adminTable acms-admin-table-admin-edit">
 
-      {{ form.row_start('google_agent_search_api_key', 'API キー', 'API キーの方式で使います。API の制限を Discovery Engine API にし、サーバーの IP アドレスで制限してください（リファラーの制限は付けません）。') }}
+      {{ form.row_start('google_site_search_api_key', 'API キー', 'API キーの方式で使います。API の制限を Discovery Engine API にし、サーバーの IP アドレスで制限してください（リファラーの制限は付けません）。') }}
         {% if envApiKey %}
-          <p class="acms-admin-text-info">環境変数 GOOGLE_AGENT_SEARCH_API_KEY の値を使っています。ここに入力した値は使われません。</p>
+          <p class="acms-admin-text-info">環境変数 GOOGLE_SITE_SEARCH_API_KEY の値を使っています。ここに入力した値は使われません。</p>
         {% endif %}
-        <input id="google_agent_search_api_key" type="password" name="google_agent_search_api_key" value="{{ config.persisted.get('google_agent_search_api_key') }}" autocomplete="off" class="acms-admin-form-width-medium" />
-        <input type="hidden" name="config[]" value="google_agent_search_api_key" />
+        <input id="google_site_search_api_key" type="password" name="google_site_search_api_key" value="{{ config.persisted.get('google_site_search_api_key') }}" autocomplete="off" class="acms-admin-form-width-medium" />
+        <input type="hidden" name="config[]" value="google_site_search_api_key" />
         <p class="acms-admin-text-helper acms-admin-mt-1">API キーが漏れると、第三者がこのプロジェクトの課金で検索できます。テンプレートやブラウザには出力しません。</p>
       {{ form.row_end() }}
 
-      {{ form.row_start('google_agent_search_service_account_path', 'サービスアカウントの鍵', 'サービスアカウントの方式で使います。鍵の JSON ファイルのフルパスを入力します。') }}
+      {{ form.row_start('google_site_search_service_account_path', 'サービスアカウントの鍵', 'サービスアカウントの方式で使います。鍵の JSON ファイルのフルパスを入力します。') }}
         {% if envServiceAccountPath %}
-          <p class="acms-admin-text-info">環境変数 GOOGLE_AGENT_SEARCH_SERVICE_ACCOUNT_PATH の値を使っています。ここに入力した値は使われません。</p>
+          <p class="acms-admin-text-info">環境変数 GOOGLE_SITE_SEARCH_SERVICE_ACCOUNT_PATH の値を使っています。ここに入力した値は使われません。</p>
         {% endif %}
-        <input id="google_agent_search_service_account_path" type="text" name="google_agent_search_service_account_path" value="{{ config.get('google_agent_search_service_account_path') }}" placeholder="/home/example/private/service-account.json" class="acms-admin-form-width-large" />
-        <input type="hidden" name="config[]" value="google_agent_search_service_account_path" />
+        <input id="google_site_search_service_account_path" type="text" name="google_site_search_service_account_path" value="{{ config.get('google_site_search_service_account_path') }}" placeholder="/home/example/private/service-account.json" class="acms-admin-form-width-large" />
+        <input type="hidden" name="config[]" value="google_site_search_service_account_path" />
         <p class="acms-admin-text-helper acms-admin-mt-1">鍵の JSON ファイルは認証に使うため、公開ディレクトリの外に置くことを推奨します。公開ディレクトリの中に置く場合は、.htaccess などでブラウザから読めないようにしてください。</p>
       {{ form.row_end() }}
   </table>
@@ -146,27 +146,27 @@
   <h3 class="acms-admin-admin-title2">通信とキャッシュ</h3>
   <table class="adminTable acms-admin-table-admin-edit">
 
-      {{ form.row_start('google_agent_search_cache_ttl', 'キャッシュ（秒）', '同じ検索の結果を保存する秒数。0 で保存しません。クエリの料金とクォータを節約できます。上限超過のときは、期限切れの結果を代わりに表示します。') }}
-        <input id="google_agent_search_cache_ttl" type="number" min="0" max="86400" name="google_agent_search_cache_ttl" value="{{ config.get('google_agent_search_cache_ttl') }}" placeholder="0" class="acms-admin-form-width-mini" />
-        <input type="hidden" name="config[]" value="google_agent_search_cache_ttl" />
-        <input type="hidden" name="google_agent_search_cache_ttl:validator#digits" value="true" id="validator-google_agent_search_cache_ttl-digits" />
-        <input type="hidden" name="google_agent_search_cache_ttl:validator#max" value="86400" id="validator-google_agent_search_cache_ttl-max" />
+      {{ form.row_start('google_site_search_cache_ttl', 'キャッシュ（秒）', '同じ検索の結果を保存する秒数。0 で保存しません。クエリの料金とクォータを節約できます。上限超過のときは、期限切れの結果を代わりに表示します。') }}
+        <input id="google_site_search_cache_ttl" type="number" min="0" max="86400" name="google_site_search_cache_ttl" value="{{ config.get('google_site_search_cache_ttl') }}" placeholder="0" class="acms-admin-form-width-mini" />
+        <input type="hidden" name="config[]" value="google_site_search_cache_ttl" />
+        <input type="hidden" name="google_site_search_cache_ttl:validator#digits" value="true" id="validator-google_site_search_cache_ttl-digits" />
+        <input type="hidden" name="google_site_search_cache_ttl:validator#max" value="86400" id="validator-google_site_search_cache_ttl-max" />
         <div role="alert" aria-live="assertive">
-          {{ form.error(config, 'google_agent_search_cache_ttl', 'digits', '数字で入力してください。') }}
-          {{ form.error(config, 'google_agent_search_cache_ttl', 'max', '86400 以下で入力してください。') }}
+          {{ form.error(config, 'google_site_search_cache_ttl', 'digits', '数字で入力してください。') }}
+          {{ form.error(config, 'google_site_search_cache_ttl', 'max', '86400 以下で入力してください。') }}
         </div>
       {{ form.row_end() }}
 
-      {{ form.row_start('google_agent_search_timeout', 'タイムアウト（秒）', 'Google への問い合わせを待つ秒数。デフォルトは 10') }}
-        <input id="google_agent_search_timeout" type="number" min="1" max="60" name="google_agent_search_timeout" value="{{ config.get('google_agent_search_timeout') }}" placeholder="10" class="acms-admin-form-width-mini" />
-        <input type="hidden" name="config[]" value="google_agent_search_timeout" />
-        <input type="hidden" name="google_agent_search_timeout:validator#digits" value="true" id="validator-google_agent_search_timeout-digits" />
-        <input type="hidden" name="google_agent_search_timeout:validator#min" value="1" id="validator-google_agent_search_timeout-min" />
-        <input type="hidden" name="google_agent_search_timeout:validator#max" value="60" id="validator-google_agent_search_timeout-max" />
+      {{ form.row_start('google_site_search_timeout', 'タイムアウト（秒）', 'Google への問い合わせを待つ秒数。デフォルトは 10') }}
+        <input id="google_site_search_timeout" type="number" min="1" max="60" name="google_site_search_timeout" value="{{ config.get('google_site_search_timeout') }}" placeholder="10" class="acms-admin-form-width-mini" />
+        <input type="hidden" name="config[]" value="google_site_search_timeout" />
+        <input type="hidden" name="google_site_search_timeout:validator#digits" value="true" id="validator-google_site_search_timeout-digits" />
+        <input type="hidden" name="google_site_search_timeout:validator#min" value="1" id="validator-google_site_search_timeout-min" />
+        <input type="hidden" name="google_site_search_timeout:validator#max" value="60" id="validator-google_site_search_timeout-max" />
         <div role="alert" aria-live="assertive">
-          {{ form.error(config, 'google_agent_search_timeout', 'digits', '数字で入力してください。') }}
-          {{ form.error(config, 'google_agent_search_timeout', 'min', '1 以上で入力してください。') }}
-          {{ form.error(config, 'google_agent_search_timeout', 'max', '60 以下で入力してください。') }}
+          {{ form.error(config, 'google_site_search_timeout', 'digits', '数字で入力してください。') }}
+          {{ form.error(config, 'google_site_search_timeout', 'min', '1 以上で入力してください。') }}
+          {{ form.error(config, 'google_site_search_timeout', 'max', '60 以下で入力してください。') }}
         </div>
       {{ form.row_end() }}
   </table>
@@ -180,13 +180,13 @@
         <tr>
           <td class="acms-admin-config-name"><i class="acms-admin-icon acms-admin-icon-search"></i>
             <div class="acms-admin-config-module-name">
-              Google Agent Search
-              <span class="acms-admin-config-module-name-en">GoogleAgentSearch</span>
+              Google Site Search
+              <span class="acms-admin-config-module-name-en">GoogleSiteSearch</span>
             </div>
           </td>
           <td class="acms-admin-config-code">
-            <a href="{{ acmsCodeUrl }}vars/GoogleAgentSearch.html" class="js-popup_setting">変数表</a>
-            <a href="{{ acmsCodeUrl }}snippets/GoogleAgentSearch.html" class="js-popup_setting">スニペット</a>
+            <a href="{{ acmsCodeUrl }}vars/GoogleSiteSearch.html" class="js-popup_setting">変数表</a>
+            <a href="{{ acmsCodeUrl }}snippets/GoogleSiteSearch.html" class="js-popup_setting">スニペット</a>
           </td>
         </tr>
       </tbody>

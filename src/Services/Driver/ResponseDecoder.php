@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Services\Driver;
+namespace Acms\Plugins\GoogleSiteSearch\Services\Driver;
 
-use Acms\Plugins\GoogleAgentSearch\Services\Http\HttpResponse;
-use Acms\Plugins\GoogleAgentSearch\Services\SearchException;
+use Acms\Plugins\GoogleSiteSearch\Services\Http\HttpResponse;
+use Acms\Plugins\GoogleSiteSearch\Services\SearchException;
 
 /**
  * Discovery Engine の応答をデコードし、失敗は google.rpc.Status の status と ErrorInfo の reason から種類を決める。

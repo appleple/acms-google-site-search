@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Services\Cache;
+namespace Acms\Plugins\GoogleSiteSearch\Services\Cache;
 
 use Acms\Services\Facades\Cache;
 use Throwable;

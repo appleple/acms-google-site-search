@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Services;
+namespace Acms\Plugins\GoogleSiteSearch\Services;
 
 /**
  * Discovery Engine に渡す userPseudoId（個人情報を含まない利用者の識別子）を決める。
@@ -25,6 +25,6 @@ final class PseudoIdResolver
             return self::ANONYMOUS;
         }
 
-        return 'sess-' . substr(hash('sha256', 'google-agent-search:' . $value), 0, 32);
+        return 'sess-' . substr(hash('sha256', 'google-site-search:' . $value), 0, 32);
     }
 }

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Tests\Unit\Services;
+namespace Acms\Plugins\GoogleSiteSearch\Tests\Unit\Services;
 
-use Acms\Plugins\GoogleAgentSearch\Services\SearchException;
-use Acms\Plugins\GoogleAgentSearch\Services\SearchQuery;
-use Acms\Plugins\GoogleAgentSearch\Services\SearchService;
-use Acms\Plugins\GoogleAgentSearch\Services\Settings;
-use Acms\Plugins\GoogleAgentSearch\Tests\Unit\Doubles\ArrayResultCache;
-use Acms\Plugins\GoogleAgentSearch\Tests\Unit\Doubles\FakeSearchDriver;
+use Acms\Plugins\GoogleSiteSearch\Services\SearchException;
+use Acms\Plugins\GoogleSiteSearch\Services\SearchQuery;
+use Acms\Plugins\GoogleSiteSearch\Services\SearchService;
+use Acms\Plugins\GoogleSiteSearch\Services\Settings;
+use Acms\Plugins\GoogleSiteSearch\Tests\Unit\Doubles\ArrayResultCache;
+use Acms\Plugins\GoogleSiteSearch\Tests\Unit\Doubles\FakeSearchDriver;
 use Acms\TestingFramework\TestCase;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -23,9 +23,9 @@ final class SearchServiceTest extends TestCase
     private function settings(array $overrides = []): Settings
     {
         $values = $overrides + [
-            'google_agent_search_project_id' => 'p',
-            'google_agent_search_engine_id' => 'e',
-            'google_agent_search_api_key' => 'k',
+            'google_site_search_project_id' => 'p',
+            'google_site_search_engine_id' => 'e',
+            'google_site_search_api_key' => 'k',
         ];
 
         return Settings::fromConfig(static fn (string $key): string => $values[$key] ?? '');
@@ -67,7 +67,7 @@ final class SearchServiceTest extends TestCase
         $driver = new FakeSearchDriver($this->response());
 
         $result = $this->service($driver)->search(
-            $this->settings(['google_agent_search_api_key' => '']),
+            $this->settings(['google_site_search_api_key' => '']),
             new SearchQuery('cms', 1, 'u')
         );
 
@@ -120,7 +120,7 @@ final class SearchServiceTest extends TestCase
     public function キャッシュの有効期間内は同じ検索で_Google_を呼ばない(): void
     {
         $cache = new ArrayResultCache();
-        $settings = $this->settings(['google_agent_search_cache_ttl' => '60']);
+        $settings = $this->settings(['google_site_search_cache_ttl' => '60']);
         $driver = new FakeSearchDriver($this->response());
 
         $this->service($driver, $cache)->search($settings, new SearchQuery('cms', 1, 'user-a'));
@@ -136,7 +136,7 @@ final class SearchServiceTest extends TestCase
     public function キャッシュの有効期間を過ぎたら呼び直す(): void
     {
         $cache = new ArrayResultCache();
-        $settings = $this->settings(['google_agent_search_cache_ttl' => '60']);
+        $settings = $this->settings(['google_site_search_cache_ttl' => '60']);
         $driver = new FakeSearchDriver($this->response());
 
         $this->service($driver, $cache)->search($settings, new SearchQuery('cms', 1, 'u'));
@@ -150,7 +150,7 @@ final class SearchServiceTest extends TestCase
     public function ページが違えば別のキャッシュにする(): void
     {
         $cache = new ArrayResultCache();
-        $settings = $this->settings(['google_agent_search_cache_ttl' => '60']);
+        $settings = $this->settings(['google_site_search_cache_ttl' => '60']);
         $driver = new FakeSearchDriver($this->response());
 
         $this->service($driver, $cache)->search($settings, new SearchQuery('cms', 1, 'u'));
@@ -166,9 +166,9 @@ final class SearchServiceTest extends TestCase
         $driver = new FakeSearchDriver($this->response());
         $query = new SearchQuery('cms', 1, 'u');
 
-        $this->service($driver, $cache)->search($this->settings(['google_agent_search_cache_ttl' => '60']), $query);
+        $this->service($driver, $cache)->search($this->settings(['google_site_search_cache_ttl' => '60']), $query);
         $this->service($driver, $cache)->search(
-            $this->settings(['google_agent_search_cache_ttl' => '60', 'google_agent_search_api_key' => 'other']),
+            $this->settings(['google_site_search_cache_ttl' => '60', 'google_site_search_api_key' => 'other']),
             $query
         );
 
@@ -179,7 +179,7 @@ final class SearchServiceTest extends TestCase
     public function 上限超過のときは期限切れのキャッシュを返す(): void
     {
         $cache = new ArrayResultCache();
-        $settings = $this->settings(['google_agent_search_cache_ttl' => '60']);
+        $settings = $this->settings(['google_site_search_cache_ttl' => '60']);
 
         $this->service(new FakeSearchDriver($this->response()), $cache)
             ->search($settings, new SearchQuery('cms', 1, 'u'));
@@ -199,7 +199,7 @@ final class SearchServiceTest extends TestCase
     public function 上限超過以外の失敗では期限切れのキャッシュを使わない(): void
     {
         $cache = new ArrayResultCache();
-        $settings = $this->settings(['google_agent_search_cache_ttl' => '60']);
+        $settings = $this->settings(['google_site_search_cache_ttl' => '60']);
 
         $this->service(new FakeSearchDriver($this->response()), $cache)
             ->search($settings, new SearchQuery('cms', 1, 'u'));
@@ -218,7 +218,7 @@ final class SearchServiceTest extends TestCase
         $cache = new ArrayResultCache();
 
         $this->service(new FakeSearchDriver($this->response()), $cache)
-            ->search($this->settings(['google_agent_search_cache_ttl' => '60']), new SearchQuery('cms', 1, 'u'));
+            ->search($this->settings(['google_site_search_cache_ttl' => '60']), new SearchQuery('cms', 1, 'u'));
 
         $this->assertSame(60 + SearchService::STALE_GRACE_SECONDS, array_values($cache->items)[0]['lifetime']);
     }

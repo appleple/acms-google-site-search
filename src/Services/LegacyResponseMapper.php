@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Services;
+namespace Acms\Plugins\GoogleSiteSearch\Services;
 
 /**
  * Discovery Engine の応答を、旧 Custom Search JSON API（Json_2Tpl で使っていた形）と同じ変数名の配列にする。

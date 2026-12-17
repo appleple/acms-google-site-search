@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Tests\Unit\Services;
+namespace Acms\Plugins\GoogleSiteSearch\Tests\Unit\Services;
 
-use Acms\Plugins\GoogleAgentSearch\Services\Settings;
+use Acms\Plugins\GoogleSiteSearch\Services\Settings;
 use Acms\TestingFramework\TestCase;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -28,9 +28,9 @@ final class SettingsTest extends TestCase
     private function liteValues(): array
     {
         return [
-            'google_agent_search_project_id' => 'my-project',
-            'google_agent_search_engine_id' => 'my-engine_1',
-            'google_agent_search_api_key' => 'AIzaTEST',
+            'google_site_search_project_id' => 'my-project',
+            'google_site_search_engine_id' => 'my-engine_1',
+            'google_site_search_api_key' => 'AIzaTEST',
         ];
     }
 
@@ -61,7 +61,7 @@ final class SettingsTest extends TestCase
     public function lite_モードで_API_キーが無いと問題として返す(): void
     {
         $values = $this->liteValues();
-        unset($values['google_agent_search_api_key']);
+        unset($values['google_site_search_api_key']);
 
         $this->assertSame(['api_key'], $this->settings($values)->problems());
     }
@@ -70,8 +70,8 @@ final class SettingsTest extends TestCase
     public function standard_モードではサービスアカウントの鍵のパスを必須にする(): void
     {
         $values = $this->liteValues();
-        unset($values['google_agent_search_api_key']);
-        $values['google_agent_search_mode'] = 'standard';
+        unset($values['google_site_search_api_key']);
+        $values['google_site_search_mode'] = 'standard';
 
         $settings = $this->settings($values);
 
@@ -83,10 +83,10 @@ final class SettingsTest extends TestCase
     public function 識別子にパスを壊す文字が含まれていたら問題として返す(): void
     {
         $values = $this->liteValues();
-        $values['google_agent_search_project_id'] = '../other';
-        $values['google_agent_search_location'] = 'global?x=1';
-        $values['google_agent_search_engine_id'] = '';
-        $values['google_agent_search_serving_config'] = 'a/b';
+        $values['google_site_search_project_id'] = '../other';
+        $values['google_site_search_location'] = 'global?x=1';
+        $values['google_site_search_engine_id'] = '';
+        $values['google_site_search_serving_config'] = 'a/b';
 
         $this->assertSame(
             ['project_id', 'location', 'engine_id', 'serving_config'],
@@ -98,11 +98,11 @@ final class SettingsTest extends TestCase
     public function 環境変数の_API_キーとサービスアカウントのパスをコンフィグより優先する(): void
     {
         $values = $this->liteValues();
-        $values['google_agent_search_service_account_path'] = '/config/path.json';
+        $values['google_site_search_service_account_path'] = '/config/path.json';
 
         $settings = $this->settings($values, [
-            'GOOGLE_AGENT_SEARCH_API_KEY' => 'AIzaENV',
-            'GOOGLE_AGENT_SEARCH_SERVICE_ACCOUNT_PATH' => '/env/path.json',
+            'GOOGLE_SITE_SEARCH_API_KEY' => 'AIzaENV',
+            'GOOGLE_SITE_SEARCH_SERVICE_ACCOUNT_PATH' => '/env/path.json',
         ]);
 
         $this->assertSame('AIzaENV', $settings->apiKey);
@@ -114,10 +114,10 @@ final class SettingsTest extends TestCase
     {
         $values = $this->liteValues();
 
-        $values['google_agent_search_page_size'] = '100';
+        $values['google_site_search_page_size'] = '100';
         $this->assertSame(25, $this->settings($values)->pageSize);
 
-        $values['google_agent_search_page_size'] = '0';
+        $values['google_site_search_page_size'] = '0';
         $this->assertSame(1, $this->settings($values)->pageSize);
     }
 
@@ -125,10 +125,10 @@ final class SettingsTest extends TestCase
     public function 数値の項目に不正な値が入っていたらデフォルト値を使う(): void
     {
         $values = $this->liteValues();
-        $values['google_agent_search_page_size'] = 'abc';
-        $values['google_agent_search_cache_ttl'] = '-5';
-        $values['google_agent_search_timeout'] = '0';
-        $values['google_agent_search_max_pages'] = 'x';
+        $values['google_site_search_page_size'] = 'abc';
+        $values['google_site_search_cache_ttl'] = '-5';
+        $values['google_site_search_timeout'] = '0';
+        $values['google_site_search_max_pages'] = 'x';
 
         $settings = $this->settings($values);
 
@@ -142,8 +142,8 @@ final class SettingsTest extends TestCase
     public function 選択肢の項目に知らない値が入っていたらデフォルト値を使う(): void
     {
         $values = $this->liteValues();
-        $values['google_agent_search_mode'] = 'unknown';
-        $values['google_agent_search_spell_correction'] = 'unknown';
+        $values['google_site_search_mode'] = 'unknown';
+        $values['google_site_search_spell_correction'] = 'unknown';
 
         $settings = $this->settings($values);
 
@@ -156,10 +156,10 @@ final class SettingsTest extends TestCase
     {
         $values = $this->liteValues();
 
-        $values['google_agent_search_country_code'] = 'JP';
+        $values['google_site_search_country_code'] = 'JP';
         $this->assertSame('jp', $this->settings($values)->countryCode);
 
-        $values['google_agent_search_country_code'] = 'japan';
+        $values['google_site_search_country_code'] = 'japan';
         $this->assertSame('', $this->settings($values)->countryCode);
     }
 
@@ -178,10 +178,10 @@ final class SettingsTest extends TestCase
         $values = $this->liteValues();
         $this->assertSame('https://discoveryengine.googleapis.com/v1/', $this->settings($values)->endpointBase());
 
-        $values['google_agent_search_location'] = 'us';
+        $values['google_site_search_location'] = 'us';
         $this->assertSame('https://us-discoveryengine.googleapis.com/v1/', $this->settings($values)->endpointBase());
 
-        $values['google_agent_search_location'] = 'eu';
+        $values['google_site_search_location'] = 'eu';
         $this->assertSame('https://eu-discoveryengine.googleapis.com/v1/', $this->settings($values)->endpointBase());
     }
 
@@ -203,11 +203,11 @@ final class SettingsTest extends TestCase
     public function 表示の条件はモジュール_ID_の設定から読む(): void
     {
         $settings = $this->combined($this->liteValues(), [
-            'google_agent_search_page_size' => '5',
-            'google_agent_search_max_pages' => '3',
-            'google_agent_search_spell_correction' => 'off',
-            'google_agent_search_safe_search' => 'on',
-            'google_agent_search_country_code' => 'us',
+            'google_site_search_page_size' => '5',
+            'google_site_search_max_pages' => '3',
+            'google_site_search_spell_correction' => 'off',
+            'google_site_search_safe_search' => 'on',
+            'google_site_search_country_code' => 'us',
         ]);
 
         $this->assertSame(5, $settings->pageSize);
@@ -221,9 +221,9 @@ final class SettingsTest extends TestCase
     public function 表示の条件はブログの設定に保存されていても使わない(): void
     {
         $blog = $this->liteValues() + [
-            'google_agent_search_page_size' => '20',
-            'google_agent_search_safe_search' => 'on',
-            'google_agent_search_country_code' => 'jp',
+            'google_site_search_page_size' => '20',
+            'google_site_search_safe_search' => 'on',
+            'google_site_search_country_code' => 'jp',
         ];
 
         $settings = $this->combined($blog, []);
@@ -237,12 +237,12 @@ final class SettingsTest extends TestCase
     public function 接続先と認証情報はモジュール_ID_の設定から変えられない(): void
     {
         $settings = $this->combined($this->liteValues(), [
-            'google_agent_search_engine_id' => 'module-engine',
-            'google_agent_search_serving_config' => 'module_config',
-            'google_agent_search_api_key' => 'module-key',
-            'google_agent_search_project_id' => 'module-project',
-            'google_agent_search_mode' => 'standard',
-            'google_agent_search_cache_ttl' => '600',
+            'google_site_search_engine_id' => 'module-engine',
+            'google_site_search_serving_config' => 'module_config',
+            'google_site_search_api_key' => 'module-key',
+            'google_site_search_project_id' => 'module-project',
+            'google_site_search_mode' => 'standard',
+            'google_site_search_cache_ttl' => '600',
         ]);
 
         $this->assertSame('my-engine_1', $settings->engineId);

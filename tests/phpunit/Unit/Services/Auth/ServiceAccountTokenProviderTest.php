@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Tests\Unit\Services\Auth;
+namespace Acms\Plugins\GoogleSiteSearch\Tests\Unit\Services\Auth;
 
-use Acms\Plugins\GoogleAgentSearch\Services\Auth\ServiceAccountTokenProvider;
-use Acms\Plugins\GoogleAgentSearch\Services\SearchException;
-use Acms\Plugins\GoogleAgentSearch\Services\Settings;
-use Acms\Plugins\GoogleAgentSearch\Tests\Unit\Doubles\ArrayResultCache;
+use Acms\Plugins\GoogleSiteSearch\Services\Auth\ServiceAccountTokenProvider;
+use Acms\Plugins\GoogleSiteSearch\Services\SearchException;
+use Acms\Plugins\GoogleSiteSearch\Services\Settings;
+use Acms\Plugins\GoogleSiteSearch\Tests\Unit\Doubles\ArrayResultCache;
 use Acms\TestingFramework\TestCase;
 use GuzzleHttp\Exception\ClientException;
 use GuzzleHttp\Exception\ConnectException;
@@ -61,9 +61,9 @@ final class ServiceAccountTokenProviderTest extends TestCase
     private function settings(string $path, string $timeout = ''): Settings
     {
         $values = [
-            'google_agent_search_timeout' => $timeout,
-            'google_agent_search_mode' => 'standard',
-            'google_agent_search_service_account_path' => $path,
+            'google_site_search_timeout' => $timeout,
+            'google_site_search_mode' => 'standard',
+            'google_site_search_service_account_path' => $path,
         ];
 
         return Settings::fromConfig(static fn (string $key): string => $values[$key] ?? '');

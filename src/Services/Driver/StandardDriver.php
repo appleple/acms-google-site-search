@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Services\Driver;
+namespace Acms\Plugins\GoogleSiteSearch\Services\Driver;
 
-use Acms\Plugins\GoogleAgentSearch\Services\Auth\AccessTokenProvider;
-use Acms\Plugins\GoogleAgentSearch\Services\Http\HttpClient;
-use Acms\Plugins\GoogleAgentSearch\Services\Settings;
+use Acms\Plugins\GoogleSiteSearch\Services\Auth\AccessTokenProvider;
+use Acms\Plugins\GoogleSiteSearch\Services\Http\HttpClient;
+use Acms\Plugins\GoogleSiteSearch\Services\Settings;
 
 /**
  * search（サービスアカウントの OAuth 2.0 アクセストークンで認証する）。

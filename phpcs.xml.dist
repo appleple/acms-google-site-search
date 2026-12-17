@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <!-- Coding standard for the plugin. Modeled on a-blog cms core's phpcs.xml.dist. -->
-<ruleset name="acms-google-agent-search">
+<ruleset name="acms-google-site-search">
     <rule ref="PSR12">
         <exclude name="PSR1.Methods.CamelCapsMethodName.NotCamelCaps"/>
         <exclude name="PSR1.Classes.ClassDeclaration.MissingNamespace"/>

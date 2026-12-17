@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Services;
+namespace Acms\Plugins\GoogleSiteSearch\Services;
 
 /**
  * プラグインの設定値。コンフィグの文字列を型付きの値に直し、デフォルト値と範囲をそろえる。
@@ -16,10 +16,10 @@ final class Settings
     public const SPELL_SUGGESTION = 'suggestion';
     public const SPELL_OFF = 'off';
 
-    public const CONFIG_PREFIX = 'google_agent_search_';
+    public const CONFIG_PREFIX = 'google_site_search_';
 
-    public const ENV_API_KEY = 'GOOGLE_AGENT_SEARCH_API_KEY';
-    public const ENV_SERVICE_ACCOUNT_PATH = 'GOOGLE_AGENT_SEARCH_SERVICE_ACCOUNT_PATH';
+    public const ENV_API_KEY = 'GOOGLE_SITE_SEARCH_API_KEY';
+    public const ENV_SERVICE_ACCOUNT_PATH = 'GOOGLE_SITE_SEARCH_SERVICE_ACCOUNT_PATH';
 
     /**
      * モジュール ID の設定で決める表示の条件（接頭辞を除いた名前）。それ以外はプラグインの設定ページ（ブログ）で決める。

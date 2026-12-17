@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Acms\Plugins\GoogleAgentSearch\Services;
+namespace Acms\Plugins\GoogleSiteSearch\Services;
 
 /**
  * 1回の検索の入力。キーワードの空白をそろえ、旧 CSE と同じ 1 始まりの start を持つ。
