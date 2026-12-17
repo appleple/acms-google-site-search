@@ -2,7 +2,7 @@
 
 Google の Agent Search（旧 Vertex AI Search / Discovery Engine API）を利用して、a-blog cms でサイト内検索をします。
 
-Google Custom Search JSON API（[Json_2Tpl で利用していたもの](https://developer.a-blogcms.jp/document/externalservice/custom-search-api.html)）は [**2027-01-01 に終了**](https://developers.google.com/custom-search/v1/overview?hl=ja)します。検索結果は旧 Custom Search JSON API と同じ変数名で出力するので、既存の検索テンプレートはモジュール名の差し替えを中心に移行できます。
+`Json_2Tpl` による「[Custom Search API との連携](https://developer.a-blogcms.jp/document/externalservice/custom-search-api.html)」で利用する Google Custom Search JSON API は、[**2027-01-01 に終了**](https://developers.google.com/custom-search/v1/overview?hl=ja)します。検索結果は旧 Custom Search JSON API と同じ変数名で出力するので、既存の検索テンプレートはモジュール名の差し替えを中心に移行できます。
 
 ## 動作環境
 
