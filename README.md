@@ -2,14 +2,13 @@
 
 Google の Agent Search（旧 Vertex AI Search / Discovery Engine API）を使って、a-blog cms でサイト内検索をします。
 
-Google Custom Search JSON API（Json_2Tpl で使っていたもの）は **2027-01-01 に終了**します。検索結果は旧 Custom Search JSON API と同じ変数名で出すので、既存の検索テンプレートはモジュール名の差し替えを中心に移行できます。
+Google Custom Search JSON API（[Json_2Tpl で使っていたもの](https://developer.a-blogcms.jp/document/externalservice/custom-search-api.html)）は [**2027-01-01 に終了**](https://developers.google.com/custom-search/v1/overview?hl=ja)します。検索結果は旧 Custom Search JSON API と同じ変数名で出すので、既存の検索テンプレートはモジュール名の差し替えを中心に移行できます。
 
 ## 動作環境
 
 - a-blog cms: Ver. 3.2.29以降の3.2.x (3.3+ not tested yet)
 - PHP: 8.1 – 8.5 (8.6+ not tested yet)
-- OpenSSL（PHP Extension。standard モードでアクセストークンを取得するときに使う）
-- `HOOK_ENABLE` の設定は不要です（Hook を使いません）
+- OpenSSL（PHP Extension。standard モードでアクセストークンを取得するときに利用する）
 
 ## ダウンロード
 
@@ -33,18 +32,13 @@ zip を展開し、`GoogleSiteSearch` ディレクトリを `extension/plugins/`
 
 公開ウェブサイトの検索ならこちらで足ります。
 
-1. Google Cloud プロジェクトを用意し、AI Applications でアプリを作ります。
-   - アプリタイプ: 検索
-   - Enterprise edition features: オン（ウェブサイトの検索に必須。オフのままだと `failed_precondition` になります。あとからオンにした場合、反映まで数分かかり、その間は成功と失敗が交互に起きることがあります）
-   - Generative Responses: オフ
-   - 場所: global
-2. データストアを「Website Content」で作り、Advanced website indexing を**オフ**にして自サイトの URL を登録します。
-3. API キーを作ります。
-   - アプリケーションの制限: **リファラー制限は付けない**（ブラウザのプライバシー設定でリファラーが送られないことがあるため）。代わりに **IP アドレス制限**（Web サーバーの IP）を付けます
-   - API の制限: `discoveryengine.googleapis.com` だけに絞ります
-4. a-blog cms の管理画面で Google Site Search をインストールし、使うブログで有効にします。
-5. 管理画面の「Google Site Search」の設定ページで、プロジェクト ID・アプリ（エンジン）ID・API キーを入力して保存します。
-6. 検索テンプレートのモジュール名を差し替えます（「テンプレートの移行」を参照）。
+1. Google 公式の手順「[検索アプリを作成する](https://docs.cloud.google.com/generative-ai-app-builder/docs/migrate-from-cse?hl=ja#create-app)」に沿って、アプリとデータストアを作ります。
+   - Enterprise edition features をあとからオンにした場合、反映まで数分かかり、その間は成功と失敗（`failed_precondition`）が交互に起きることがあります。
+2. Google 公式の手順「[検索アプリをデプロイする（API キー）](https://docs.cloud.google.com/generative-ai-app-builder/docs/migrate-from-cse?hl=ja#api-key-deploy)」に沿って、API キーを作ります。`searchLite` の呼び出しはこのプラグインが行うので、API キーの作成までで終わりです。
+   - API キーの制限は、「API の制限」で Discovery Engine API だけに絞り、「アプリケーションの制限」で Web サーバーの **IP アドレス**を指定することを推奨します。ウェブサイト（リファラー）の制限を付けると、サーバーからの検索が失敗します。
+3. a-blog cms の管理画面で Google Site Search をインストールし、使うブログで有効にします。
+4. 管理画面の「Google Site Search」の設定ページで、プロジェクト ID・アプリ ID・API キーを入力して保存します。
+5. 検索テンプレートのモジュール名を差し替えます（「テンプレートの移行」を参照）。
 
 ## セットアップ（standard モード・サービスアカウント）
 
@@ -52,8 +46,8 @@ API キーではなくサービスアカウントで認証したい場合や、G
 
 検索の対象は lite と同じく、ウェブサイトのデータストアです。リンクが `http` / `https` でない結果（Cloud Storage のファイルなど）は出力しません。また、サービスアカウントの権限で検索するため、閲覧者ごとに結果を出し分けることはできません。
 
-1. lite の手順 1〜2 と同じくアプリとデータストアを作ります。
-2. サービスアカウントを作り、Discovery Engine の閲覧者（`roles/discoveryengine.viewer`）以上のロールを付けて、JSON キーをダウンロードします。
+1. lite の手順 1 と同じく、アプリとデータストアを作ります。
+2. Google 公式の手順に沿って[サービスアカウントを作り](https://docs.cloud.google.com/iam/docs/service-accounts-create?hl=ja)、[JSON キーをダウンロード](https://docs.cloud.google.com/iam/docs/keys-create-delete?hl=ja)します。ロールは Discovery Engine 閲覧者（`roles/discoveryengine.viewer`）で足ります。
 3. JSON キーを置きます。認証に使うため、**公開ディレクトリの外**に置くことを推奨します（例: `/home/example/private/google-site-search.json`）。公開ディレクトリ（a-blog cms の設置ディレクトリ）の中に置く場合は、`.htaccess` などでブラウザから読めないようにしてください（a-blog cms の `private/` には `Deny from all` を書いた `htaccess.txt` が同梱されており、`.htaccess` として置くと配信を止められます）。
 4. 設定ページで「認証の方式」を「サービスアカウント（search）」にし、「サービスアカウントの鍵」に JSON キーのフルパスを入力します。
 
@@ -109,11 +103,6 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 `Json_2Tpl` を `GoogleSiteSearch` に書き換えます。モジュール ID に設定していた API の URL は不要になります。キーワードは URL コンテキスト（`%{KEYWORD}`）またはクエリ文字列の `keyword`、ページはクエリ文字列の `start` から読みます。
 
 ```html
-<form action="%{BLOG_URL}search/" method="get">
-  <input type="text" name="keyword" value="%{KEYWORD}">
-  <button type="submit">検索</button>
-</form>
-
 <!-- BEGIN_MODULE GoogleSiteSearch -->
 
 <!-- BEGIN error -->
@@ -261,17 +250,6 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 ## アンインストール
 
 アンインストールすると、全ブログの設定（`google_site_search_` で始まるコンフィグ）を削除します。テーブルは作りません。
-
-## 未実装・未確認の事項
-
-- **未実装**: エントリー保存時の再クロール通知（`recrawlUris`）、サマリー（AI の回答）表示、プロモート結果。
-- **未確認**（Google Cloud の認証情報を使った実機での確認が必要）:
-  - `pagemap` / og:image が Advanced website indexing で返るか（基本インデックスでは `pagemap.cse_thumbnail` が返ることを確認済み）
-  - 深いページの `offset` の上限（最大ページ数のデフォルト値 10 の妥当性。2 ページ目の `offset` は確認済み）
-  - `userPseudoId` を固定値にしたときの動作と品質への影響
-- **確認済み**（2026-12-10、standard モード・基本インデックス・developer.a-blogcms.jp）: 応答の項目名（`derivedStructData` の `title` / `htmlTitle` / `link` / `displayLink` / `snippets`）、件数、ページ送り、スペル訂正の提案、モジュール ID ごとの件数
-- **確認済み**（2026-12-16、lite モード・基本インデックス・developer.a-blogcms.jp）: 検索結果、件数、0 件、ページ送り、スペル訂正、`pagemap.metatags`、`V2_GoogleSiteSearch` のモジュール ID の件数
-- **確認済み**（2026-12-17、standard モード・基本インデックス・developer.a-blogcms.jp、標準テンプレートと Twig の両方）: 検索結果、件数、0 件、ページ送り、スペル訂正、`roles/discoveryengine.viewer` だけで検索できること、キーのファイルが無いときの `config_error`、無効なキーのときの `auth_error`
 
 ## 開発
 
