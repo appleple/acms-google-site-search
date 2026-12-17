@@ -2,7 +2,7 @@
 
 Google の Agent Search（旧 Vertex AI Search / Discovery Engine API）を使って、a-blog cms でサイト内検索をします。
 
-Google Custom Search JSON API（[Json_2Tpl で使っていたもの](https://developer.a-blogcms.jp/document/externalservice/custom-search-api.html)）は [**2027-01-01 に終了**](https://developers.google.com/custom-search/v1/overview?hl=ja)します。検索結果は旧 Custom Search JSON API と同じ変数名で出すので、既存の検索テンプレートはモジュール名の差し替えを中心に移行できます。
+Google Custom Search JSON API（[Json_2Tpl で使っていたもの](https://developer.a-blogcms.jp/document/externalservice/custom-search-api.html)）は [**2027-01-01 に終了**](https://developers.google.com/custom-search/v1/overview?hl=ja)します。検索結果は旧 Custom Search JSON API と同じ変数名で出力するので、既存の検索テンプレートはモジュール名の差し替えを中心に移行できます。
 
 ## 動作環境
 
@@ -22,7 +22,7 @@ zip を展開し、`GoogleSiteSearch` ディレクトリを `extension/plugins/`
 | --- | --- |
 | 検索モジュール | 標準テンプレート用の `GoogleSiteSearch`、Twig テンプレート用の `V2_GoogleSiteSearch` |
 | 旧変数との互換 | `items` / `htmlTitle` / `link` / `snippet` / `queries.nextPage` / `searchInformation.totalResults` / `spelling.correctedQuery` など |
-| ページャー | `start`（1 始まり）を Google の `offset`（0 始まり）に変換。ページ番号の一覧 `pager.pages` も出す |
+| ページャー | `start`（1 始まり）を Google の `offset`（0 始まり）に変換。ページ番号の一覧 `pager.pages` も出力する |
 | 2 つの接続方式 | **lite**（API キー・searchLite）と **standard**（サービスアカウント・search） |
 | 検索オプション | スペル訂正（自動 / 提案のみ / 無効）、SafeSearch、国コード |
 | エラーの区別 | 「0 件」と「失敗」をテンプレートで区別できる（`searchStatus` と `error.code`） |
@@ -91,7 +91,7 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 | 項目 | キー | デフォルト値 | 説明 |
 | --- | --- | --- | --- |
 | 1 ページの件数 | `google_site_search_page_size` | `10` | 1〜25（Google の基本インデックスの上限） |
-| 最大ページ数 | `google_site_search_max_pages` | `10` | 1〜100。これより先のページへのリンクを出さない |
+| 最大ページ数 | `google_site_search_max_pages` | `10` | 1〜100。これより先のページへのリンクを出力しない |
 | スペル訂正 | `google_site_search_spell_correction` | `auto` | `auto`（訂正して検索）/ `suggestion`（提案のみ）/ `off` |
 | SafeSearch | `google_site_search_safe_search` | `off` | `on` で有効 |
 | 国コード | `google_site_search_country_code` | | 2 文字（例: `jp`） |
@@ -154,10 +154,10 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 
 旧テンプレートとの違い:
 
-- 画像は `pagemap` をたどらなくても `{image}`（og:image、無ければ cse_image）で取れます。`pagemap` も返った場合はそのまま出します。
+- 画像は `pagemap` をたどらなくても `{image}`（og:image、無ければ cse_image）で取れます。`pagemap` も返った場合はそのまま出力します。
 - `htmlTitle` / `htmlSnippet` / `htmlFormattedUrl` は `<b>` と `<br>` 以外のタグを取り除いた HTML なので、`[raw]` で出力してかまいません。
 - ブロックの中に、ルートにある変数（`{keyword}` / `{searchStatus}`）を書かないでください。標準テンプレートのエンジンは、ルートで値が決まった変数を含むブロックを、そのブロックが出力対象でなくても表示します。`notFound` の中では `{searchTerms}` を使います（ブロックの外なら `%{KEYWORD}` も使えます）。
-- 真偽値（`isCurrent` / `isApplied` / `isStale`）は、標準テンプレートでは真が `1`、偽が空文字で出ます。条件は `[{isCurrent}/nem]` のように書きます。
+- 真偽値（`isCurrent` / `isApplied` / `isStale`）は、標準テンプレートでは真が `1`、偽が空文字で出力されます。条件は `[{isCurrent}/nem]` のように書きます。
 - ページ送りのリンクのキーワードは、URL エンコード済みの `{encodedSearchTerms}` で出力します。`%{KEYWORD}` には校正オプションが効かず、`{searchTerms}[urlencode]` は先に HTML エスケープされるため、どちらも `&` などを含むキーワードでリンクが壊れます。
 - 複数ワードを URL エンコードするための `API_KEYWORD` の Hook は不要です（キーワードは JSON の本文で送るため）。
 
@@ -196,16 +196,16 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 | `isStale` | 上限超過のため古いキャッシュを返したとき `true` |
 | `items[]` | `index` / `title` / `htmlTitle` / `link` / `displayLink` / `formattedUrl` / `htmlFormattedUrl` / `snippet` / `htmlSnippet` / `image` / `pagemap` |
 | `items[].pagemap` | Google が返したページの付加情報。`cse_image[]`（`src`）/ `cse_thumbnail[]`（`src` / `width` / `height`）/ `metatags[]`（`og:title` / `og:description` / `og:image` など） |
-| `notFound.searchTerms` | 0 件のときだけ出る（中身は検索キーワード） |
+| `notFound.searchTerms` | 0 件のときだけ出力する（中身は検索キーワード） |
 | `searchInformation` | `totalResults` / `formattedTotalResults`（Google の推定値） |
 | `queries.request[]` | `searchTerms` / `startIndex` / `count` / `totalResults` |
-| `queries.previousPage[]` / `queries.nextPage[]` | `searchTerms` / `encodedSearchTerms`（URL エンコード済み） / `startIndex` / `count`。前後のページがあるときだけ出る |
+| `queries.previousPage[]` / `queries.nextPage[]` | `searchTerms` / `encodedSearchTerms`（URL エンコード済み） / `startIndex` / `count`。前後のページがあるときだけ出力する |
 | `pager.pages[]` | `page` / `encodedSearchTerms`（URL エンコード済み） / `startIndex` / `isCurrent`（最大 10 件、最大ページ数まで） |
 | `spelling` | `correctedQuery` / `htmlCorrectedQuery` / `isApplied`（スペル訂正があったときだけ） |
 
-リンクは `http` / `https` の URL だけを出します。
+リンクは `http` / `https` の URL だけを出力します。
 
-`pagemap` の中身はページによって変わります。`metatags[]` は、ページのメタタグの `name` / `property` の値がそのまま変数名になり、あるものだけ出ます。
+`pagemap` の中身はページによって変わります。`metatags[]` は、ページのメタタグの `name` / `property` の値がそのまま変数名になり、あるものだけ出力します。
 
 ```html
 <!-- 標準テンプレート（items:loop の中） -->
@@ -242,7 +242,7 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 
 ## セキュリティ
 
-- API キーはサーバー側だけで使い、検索ページのテンプレートやブラウザには出しません。設定ページ（ブログの管理者だけが開けます）では伏せ字の入力欄に保存済みの値を入れて表示します。管理画面に保存したくない場合は環境変数で渡してください。
+- API キーはサーバー側だけで使い、検索ページのテンプレートやブラウザには出力しません。設定ページ（ブログの管理者だけが開けます）では伏せ字の入力欄に保存済みの値を入れて表示します。管理画面に保存したくない場合は環境変数で渡してください。
 - API キーが漏れると、第三者がお客様の課金で検索できます。API の制限と IP アドレス制限を必ず付けてください。
 - サービスアカウントキーは公開ディレクトリの外に置くことを推奨します。中に置く場合は、`.htaccess` などでブラウザから読めないようにしてください。
 - 検索のたびの `userPseudoId` には、セッション Cookie のハッシュ（無ければ `anonymous`）を使います。Cookie を新しく発行することはありません。
