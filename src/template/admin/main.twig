@@ -64,7 +64,7 @@
   </div>
 
   <p class="acms-admin-text-info">
-    Google Cloud の AI Applications で作った検索アプリ（ウェブサイトのデータストア）を使って、サイト内検索の結果を表示します。
+    Google Cloud の AI Applications で作成した検索アプリ（ウェブサイトのデータストア）を利用して、サイト内検索の結果を表示します。
   </p>
   <p class="acms-admin-text-info">1ページの件数・最大ページ数・スペル訂正・SafeSearch・国コードは、モジュール ID の編集画面の「表示設定」で設定します。</p>
 
@@ -102,7 +102,7 @@
         </div>
       {{ form.row_end() }}
 
-      {{ form.row_start('google_site_search_location', 'ロケーション', 'アプリを作った場所（global / us / eu）。空欄なら global') }}
+      {{ form.row_start('google_site_search_location', 'ロケーション', 'アプリを作成した場所（global / us / eu）。空欄なら global') }}
         <input id="google_site_search_location" type="text" name="google_site_search_location" value="{{ config.get('google_site_search_location') }}" placeholder="global" class="acms-admin-form-width-medium" />
         <input type="hidden" name="config[]" value="google_site_search_location" />
         <input type="hidden" name="google_site_search_location:validator#regex" value="^[A-Za-z0-9_-]*$" id="validator-google_site_search_location-regex" />
@@ -124,22 +124,22 @@
   <h3 class="acms-admin-admin-title2">認証情報</h3>
   <table class="adminTable acms-admin-table-admin-edit">
 
-      {{ form.row_start('google_site_search_api_key', 'API キー', 'API キーの方式で使います。API の制限を Discovery Engine API にし、サーバーの IP アドレスで制限してください（リファラーの制限は付けません）。') }}
+      {{ form.row_start('google_site_search_api_key', 'API キー', 'API キーの方式で利用します。API の制限を Discovery Engine API にし、サーバーの IP アドレスで制限してください（リファラーの制限は設定しません）。') }}
         {% if envApiKey %}
-          <p class="acms-admin-text-info">環境変数 GOOGLE_SITE_SEARCH_API_KEY の値を使っています。ここに入力した値は使われません。</p>
+          <p class="acms-admin-text-info">環境変数 GOOGLE_SITE_SEARCH_API_KEY の値を利用しています。ここに入力した値は利用されません。</p>
         {% endif %}
         <input id="google_site_search_api_key" type="password" name="google_site_search_api_key" value="{{ config.persisted.get('google_site_search_api_key') }}" autocomplete="off" class="acms-admin-form-width-medium" />
         <input type="hidden" name="config[]" value="google_site_search_api_key" />
         <p class="acms-admin-text-helper acms-admin-mt-1">API キーが漏れると、第三者がこのプロジェクトの課金で検索できます。テンプレートやブラウザには出力しません。</p>
       {{ form.row_end() }}
 
-      {{ form.row_start('google_site_search_service_account_path', 'サービスアカウントの鍵', 'サービスアカウントの方式で使います。鍵の JSON ファイルのフルパスを入力します。') }}
+      {{ form.row_start('google_site_search_service_account_path', 'サービスアカウントの鍵', 'サービスアカウントの方式で利用します。鍵の JSON ファイルのフルパスを入力します。') }}
         {% if envServiceAccountPath %}
-          <p class="acms-admin-text-info">環境変数 GOOGLE_SITE_SEARCH_SERVICE_ACCOUNT_PATH の値を使っています。ここに入力した値は使われません。</p>
+          <p class="acms-admin-text-info">環境変数 GOOGLE_SITE_SEARCH_SERVICE_ACCOUNT_PATH の値を利用しています。ここに入力した値は利用されません。</p>
         {% endif %}
         <input id="google_site_search_service_account_path" type="text" name="google_site_search_service_account_path" value="{{ config.get('google_site_search_service_account_path') }}" placeholder="/home/example/private/service-account.json" class="acms-admin-form-width-large" />
         <input type="hidden" name="config[]" value="google_site_search_service_account_path" />
-        <p class="acms-admin-text-helper acms-admin-mt-1">鍵の JSON ファイルは認証に使うため、公開ディレクトリの外に置くことを推奨します。公開ディレクトリの中に置く場合は、.htaccess などでブラウザから読めないようにしてください。</p>
+        <p class="acms-admin-text-helper acms-admin-mt-1">鍵の JSON ファイルは認証に利用するため、公開ディレクトリの外に設置することを推奨します。公開ディレクトリの中に設置する場合は、.htaccess などでブラウザから読めないようにしてください。</p>
       {{ form.row_end() }}
   </table>
 

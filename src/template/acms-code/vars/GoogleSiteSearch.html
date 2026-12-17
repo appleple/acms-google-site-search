@@ -41,18 +41,18 @@
     <var>htmlFormattedUrl<span>表示用の URL（一致語を &lt;b&gt; で囲んだ HTML。[raw] で出力）</span></var>
     <var>snippet<span>抜粋（テキスト）</span></var>
     <var>htmlSnippet<span>抜粋（一致語を &lt;b&gt; で囲んだ HTML。[raw] で出力）</span></var>
-    <var>image<span>og:image などの画像 URL（無ければ空）</span></var>
+    <var>image<span>og:image などの画像 URL（存在しない場合は空）</span></var>
     <var>items.i<span>ループの何番目か（1 から）</span></var>
-    <fieldset><legend>pagemap<span>Google が返したページの付加情報（中身はページによって変わる）</span></legend>
+    <fieldset><legend>pagemap<span>Google が返したページの付加情報（中身はページによって異なる）</span></legend>
       <fieldset class="loop"><legend class="loop">cse_image:loop<span>代表画像</span></legend>
         <var>src<span>画像 URL</span></var>
       </fieldset>
-      <fieldset class="loop"><legend class="loop">cse_thumbnail:loop<span>Google が作ったサムネイル</span></legend>
+      <fieldset class="loop"><legend class="loop">cse_thumbnail:loop<span>Google が作成したサムネイル</span></legend>
         <var>src<span>画像 URL</span></var>
         <var>width<span>幅</span></var>
         <var>height<span>高さ</span></var>
       </fieldset>
-      <fieldset class="loop"><legend class="loop">metatags:loop<span>ページのメタタグ（name / property の値がそのまま変数名になる。あるものだけ出力する）</span></legend>
+      <fieldset class="loop"><legend class="loop">metatags:loop<span>ページのメタタグ（name / property の値がそのまま変数名になる。存在するものだけ出力される）</span></legend>
         <var>og:title<span>OGP のタイトル</span></var>
         <var>og:description<span>OGP の説明文</span></var>
         <var>og:image<span>OGP の画像 URL</span></var>
@@ -71,25 +71,25 @@
       <var>count<span>このページの件数</span></var>
       <var>totalResults<span>推定件数</span></var>
     </fieldset>
-    <fieldset class="loop"><legend class="loop">previousPage:loop<span>前のページがあるとき</span></legend>
+    <fieldset class="loop"><legend class="loop">previousPage:loop<span>前のページが存在するとき</span></legend>
       <var>searchTerms<span>検索キーワード</span></var>
-      <var>encodedSearchTerms<span>URL エンコード済みの検索キーワード（?keyword= に渡す）</span></var>
-      <var>startIndex<span>前のページの先頭の位置（?start= に渡す）</span></var>
+      <var>encodedSearchTerms<span>URL エンコード済みの検索キーワード（?keyword= に指定する）</span></var>
+      <var>startIndex<span>前のページの先頭の位置（?start= に指定する）</span></var>
       <var>count<span>1 ページの件数</span></var>
     </fieldset>
-    <fieldset class="loop"><legend class="loop">nextPage:loop<span>次のページがあるとき</span></legend>
+    <fieldset class="loop"><legend class="loop">nextPage:loop<span>次のページが存在するとき</span></legend>
       <var>searchTerms<span>検索キーワード</span></var>
-      <var>encodedSearchTerms<span>URL エンコード済みの検索キーワード（?keyword= に渡す）</span></var>
-      <var>startIndex<span>次のページの先頭の位置（?start= に渡す）</span></var>
+      <var>encodedSearchTerms<span>URL エンコード済みの検索キーワード（?keyword= に指定する）</span></var>
+      <var>startIndex<span>次のページの先頭の位置（?start= に指定する）</span></var>
       <var>count<span>1 ページの件数</span></var>
     </fieldset>
   </fieldset>
 
   <fieldset><legend>pager<span>ページ番号（最大 10 件、最大ページ数まで）</span></legend>
     <fieldset class="loop"><legend class="loop">pages:loop<span>ページ番号のループ</span></legend>
-      <var>encodedSearchTerms<span>URL エンコード済みの検索キーワード（?keyword= に渡す）</span></var>
+      <var>encodedSearchTerms<span>URL エンコード済みの検索キーワード（?keyword= に指定する）</span></var>
       <var>page<span>ページ番号</span></var>
-      <var>startIndex<span>そのページの先頭の位置（?start= に渡す）</span></var>
+      <var>startIndex<span>そのページの先頭の位置（?start= に指定する）</span></var>
       <var>isCurrent<span>今のページのとき 1</span></var>
     </fieldset>
   </fieldset>

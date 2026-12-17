@@ -1,8 +1,8 @@
 # Google Site Search
 
-Google の Agent Search（旧 Vertex AI Search / Discovery Engine API）を使って、a-blog cms でサイト内検索をします。
+Google の Agent Search（旧 Vertex AI Search / Discovery Engine API）を利用して、a-blog cms でサイト内検索をします。
 
-Google Custom Search JSON API（[Json_2Tpl で使っていたもの](https://developer.a-blogcms.jp/document/externalservice/custom-search-api.html)）は [**2027-01-01 に終了**](https://developers.google.com/custom-search/v1/overview?hl=ja)します。検索結果は旧 Custom Search JSON API と同じ変数名で出力するので、既存の検索テンプレートはモジュール名の差し替えを中心に移行できます。
+Google Custom Search JSON API（[Json_2Tpl で利用していたもの](https://developer.a-blogcms.jp/document/externalservice/custom-search-api.html)）は [**2027-01-01 に終了**](https://developers.google.com/custom-search/v1/overview?hl=ja)します。検索結果は旧 Custom Search JSON API と同じ変数名で出力するので、既存の検索テンプレートはモジュール名の差し替えを中心に移行できます。
 
 ## 動作環境
 
@@ -14,7 +14,7 @@ Google Custom Search JSON API（[Json_2Tpl で使っていたもの](https://dev
 
 [Google Site Search](https://github.com/appleple/acms-google-site-search/releases/latest/download/GoogleSiteSearch.zip)
 
-zip を展開し、`GoogleSiteSearch` ディレクトリを `extension/plugins/` に置きます。
+zip を展開し、`GoogleSiteSearch` ディレクトリを `extension/plugins/` に設置します。
 
 ## できること
 
@@ -30,32 +30,32 @@ zip を展開し、`GoogleSiteSearch` ディレクトリを `extension/plugins/`
 
 ## セットアップ（lite モード・API キー）
 
-公開ウェブサイトの検索ならこちらで足ります。
+公開ウェブサイトの検索であれば、こちらで十分です。
 
-1. Google 公式の手順「[検索アプリを作成する](https://docs.cloud.google.com/generative-ai-app-builder/docs/migrate-from-cse?hl=ja#create-app)」に沿って、アプリとデータストアを作ります。
+1. Google 公式の手順「[検索アプリを作成する](https://docs.cloud.google.com/generative-ai-app-builder/docs/migrate-from-cse?hl=ja#create-app)」に沿って、アプリとデータストアを作成します。
    - Enterprise edition features をあとからオンにした場合、反映まで数分かかり、その間は成功と失敗（`failed_precondition`）が交互に起きることがあります。
-2. Google 公式の手順「[検索アプリをデプロイする（API キー）](https://docs.cloud.google.com/generative-ai-app-builder/docs/migrate-from-cse?hl=ja#api-key-deploy)」に沿って、API キーを作ります。`searchLite` の呼び出しはこのプラグインが行うので、API キーの作成までで終わりです。
-   - API キーの制限は、「API の制限」で Discovery Engine API だけに絞り、「アプリケーションの制限」で Web サーバーの **IP アドレス**を指定することを推奨します。ウェブサイト（リファラー）の制限を付けると、サーバーからの検索が失敗します。
-3. a-blog cms の管理画面で Google Site Search をインストールし、使うブログで有効にします。
+2. Google 公式の手順「[検索アプリをデプロイする（API キー）](https://docs.cloud.google.com/generative-ai-app-builder/docs/migrate-from-cse?hl=ja#api-key-deploy)」に沿って、API キーを作成します。`searchLite` の呼び出しはこのプラグインが行うので、必要な作業は API キーの作成までです。
+   - API キーの制限は、「API の制限」で Discovery Engine API のみに制限し、「アプリケーションの制限」で Web サーバーの **IP アドレス**を指定することを推奨します。ウェブサイト（リファラー）の制限を設定すると、サーバーからの検索が失敗します。
+3. a-blog cms の管理画面で Google Site Search をインストールし、利用するブログで有効にします。
 4. 管理画面の「Google Site Search」の設定ページで、プロジェクト ID・アプリ ID・API キーを入力して保存します。
 5. 検索テンプレートのモジュール名を差し替えます（「テンプレートの移行」を参照）。
 
 ## セットアップ（standard モード・サービスアカウント）
 
-API キーではなくサービスアカウントで認証したい場合や、Google が推奨する `search` メソッドを使う場合はこちらです。
+API キーではなくサービスアカウントで認証したい場合や、Google が推奨する `search` メソッドを利用する場合はこちらです。
 
 検索の対象は lite と同じく、ウェブサイトのデータストアです。リンクが `http` / `https` でない結果（Cloud Storage のファイルなど）は出力しません。また、サービスアカウントの権限で検索するため、閲覧者ごとに結果を出し分けることはできません。
 
-1. lite の手順 1 と同じく、アプリとデータストアを作ります。
-2. Google 公式の手順に沿って[サービスアカウントを作り](https://docs.cloud.google.com/iam/docs/service-accounts-create?hl=ja)、[JSON キーをダウンロード](https://docs.cloud.google.com/iam/docs/keys-create-delete?hl=ja)します。ロールは Discovery Engine 閲覧者（`roles/discoveryengine.viewer`）で足ります。
-3. JSON キーを置きます。認証に使うため、**公開ディレクトリの外**に置くことを推奨します（例: `/home/example/private/google-site-search.json`）。公開ディレクトリ（a-blog cms の設置ディレクトリ）の中に置く場合は、`.htaccess` などでブラウザから読めないようにしてください（a-blog cms の `private/` には `Deny from all` を書いた `htaccess.txt` が同梱されており、`.htaccess` として置くと配信を止められます）。
+1. lite の手順 1 と同じく、アプリとデータストアを作成します。
+2. Google 公式の手順に沿って[サービスアカウントを作成し](https://docs.cloud.google.com/iam/docs/service-accounts-create?hl=ja)、[JSON キーをダウンロード](https://docs.cloud.google.com/iam/docs/keys-create-delete?hl=ja)します。ロールは Discovery Engine 閲覧者（`roles/discoveryengine.viewer`）で十分です。
+3. JSON キーを設置します。認証に利用するため、**公開ディレクトリの外**に設置することを推奨します（例: `/home/example/private/google-site-search.json`）。公開ディレクトリ（a-blog cms の設置ディレクトリ）の中に設置する場合は、`.htaccess` などでブラウザから読めないようにしてください（a-blog cms の `private/` には `Deny from all` を書いた `htaccess.txt` が同梱されており、`.htaccess` として設置すると配信を止められます）。
 4. 設定ページで「認証の方式」を「サービスアカウント（search）」にし、「サービスアカウントの鍵」に JSON キーのフルパスを入力します。
 
 アクセストークンは有効期限の 5 分前まで再利用します。
 
-### 環境変数で渡す
+### 環境変数で指定する
 
-API キーとサービスアカウントキーのパスは、管理画面に保存せず環境変数でも渡せます。環境変数があれば、設定ページの値より優先します。
+API キーとサービスアカウントキーのパスは、管理画面に保存せず環境変数でも指定できます。環境変数が存在する場合は、設定ページの値より優先されます。
 
 | 環境変数 | 内容 |
 | --- | --- |
@@ -64,18 +64,18 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 
 ## 設定項目
 
-接続先と認証情報は Google Site Search の設定ページ（ブログごと）で、検索結果の表示の条件はモジュール ID の編集画面の「表示設定」で設定します。同じ項目を二か所には置きません。
+接続先と認証情報は Google Site Search の設定ページ（ブログごと）で、検索結果の表示の条件はモジュール ID の編集画面の「表示設定」で設定します。
 
 ### 設定ページ（ブログごと）
 
-コンフィグセットの割り当てに関係なく、設定ページの値を使います。
+コンフィグセットの割り当てに関係なく、設定ページの値を利用します。
 
 | 項目 | キー | デフォルト値 | 説明 |
 | --- | --- | --- | --- |
 | 認証の方式 | `google_site_search_mode` | `lite` | `lite`（API キー）/ `standard`（サービスアカウント） |
 | プロジェクト ID | `google_site_search_project_id` | | 必須 |
 | アプリ ID | `google_site_search_engine_id` | | 必須 |
-| ロケーション | `google_site_search_location` | `global` | `global` / `us` / `eu`。アプリを作った場所に合わせる |
+| ロケーション | `google_site_search_location` | `global` | `global` / `us` / `eu`。アプリを作成した場所に合わせる |
 | serving config | `google_site_search_serving_config` | `default_search` | |
 | API キー | `google_site_search_api_key` | | lite で必須 |
 | サービスアカウントの鍵 | `google_site_search_service_account_path` | | standard で必須。JSON キーのフルパス |
@@ -84,9 +84,9 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 
 ### モジュール ID の「表示設定」
 
-空欄の項目はデフォルト値になります。モジュール ID を付けずに置いたモジュール（id の無い `BEGIN_MODULE GoogleSiteSearch` や、id を渡さない `module('V2_GoogleSiteSearch')`）は、すべてデフォルト値で検索します。条件を変えたいときはモジュール ID を作ります。ルールごとのモジュール ID の設定にも対応します。
+空欄の項目はデフォルト値になります。モジュール ID を指定せずに設置したモジュール（id のない `BEGIN_MODULE GoogleSiteSearch` や、id を指定しない `module('V2_GoogleSiteSearch')`）は、すべてデフォルト値で検索します。条件を変更する場合は、モジュール ID を作成します。ルールごとのモジュール ID の設定にも対応します。
 
-「条件設定」のキーワードは**グローバル**にします。ローカルのままだと、URL のキーワードではなくモジュール ID に固定したキーワード（空欄）で検索するため、何も表示されません。このモジュールが使う引数はキーワードだけなので、モジュール ID の編集画面では、それ以外の引数の欄がグレーになります。
+「条件設定」のキーワードは**グローバル**にします。ローカルのままだと、URL のキーワードではなくモジュール ID に固定したキーワード（空欄）で検索するため、何も表示されません。このモジュールが利用する引数はキーワードのみのため、モジュール ID の編集画面では、それ以外の引数の欄がグレーになります。
 
 | 項目 | キー | デフォルト値 | 説明 |
 | --- | --- | --- | --- |
@@ -100,7 +100,7 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 
 ### 標準テンプレート
 
-`Json_2Tpl` を `GoogleSiteSearch` に書き換えます。モジュール ID に設定していた API の URL は不要になります。キーワードは URL コンテキスト（`%{KEYWORD}`）またはクエリ文字列の `keyword`、ページはクエリ文字列の `start` から読みます。
+`Json_2Tpl` を `GoogleSiteSearch` に書き換えます。モジュール ID に設定していた API の URL は不要になります。キーワードは URL コンテキスト（`%{KEYWORD}`）またはクエリ文字列の `keyword`、ページはクエリ文字列の `start` から取得します。
 
 ```html
 <!-- BEGIN_MODULE GoogleSiteSearch -->
@@ -154,12 +154,12 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 
 旧テンプレートとの違い:
 
-- 画像は `pagemap` をたどらなくても `{image}`（og:image、無ければ cse_image）で取れます。`pagemap` も返った場合はそのまま出力します。
-- `htmlTitle` / `htmlSnippet` / `htmlFormattedUrl` は `<b>` と `<br>` 以外のタグを取り除いた HTML なので、`[raw]` で出力してかまいません。
-- ブロックの中に、ルートにある変数（`{keyword}` / `{searchStatus}`）を書かないでください。標準テンプレートのエンジンは、ルートで値が決まった変数を含むブロックを、そのブロックが出力対象でなくても表示します。`notFound` の中では `{searchTerms}` を使います（ブロックの外なら `%{KEYWORD}` も使えます）。
-- 真偽値（`isCurrent` / `isApplied` / `isStale`）は、標準テンプレートでは真が `1`、偽が空文字で出力されます。条件は `[{isCurrent}/nem]` のように書きます。
+- 画像は `pagemap` を参照しなくても `{image}`（og:image、存在しない場合は cse_image）で取得できます。`pagemap` が存在する場合は、そのまま出力されます。
+- `htmlTitle` / `htmlSnippet` / `htmlFormattedUrl` は `<b>` と `<br>` 以外のタグを除去した HTML のため、`[raw]` で出力しても問題ありません。
+- ブロックの中に、ルートの変数（`{keyword}` / `{searchStatus}`）を記述しないでください。標準テンプレートのエンジンは、ルートで値が決まった変数を含むブロックを、そのブロックが出力対象でなくても表示します。`notFound` の中では `{searchTerms}` を利用します（ブロックの外では `%{KEYWORD}` も利用できます）。
+- 真偽値（`isCurrent` / `isApplied` / `isStale`）は、標準テンプレートでは真が `1`、偽が空文字で出力されます。条件は `[{isCurrent}/nem]` のように記述します。
 - ページ送りのリンクのキーワードは、URL エンコード済みの `{encodedSearchTerms}` で出力します。`%{KEYWORD}` には校正オプションが効かず、`{searchTerms}[urlencode]` は先に HTML エスケープされるため、どちらも `&` などを含むキーワードでリンクが壊れます。
-- 複数ワードを URL エンコードするための `API_KEYWORD` の Hook は不要です（キーワードは JSON の本文で送るため）。
+- 複数ワードを URL エンコードするための `API_KEYWORD` の Hook は不要です（キーワードは JSON の本文で送信するため）。
 
 ### Twig テンプレート
 
@@ -196,16 +196,16 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 | `isStale` | 上限超過のため古いキャッシュを返したとき `true` |
 | `items[]` | `index` / `title` / `htmlTitle` / `link` / `displayLink` / `formattedUrl` / `htmlFormattedUrl` / `snippet` / `htmlSnippet` / `image` / `pagemap` |
 | `items[].pagemap` | Google が返したページの付加情報。`cse_image[]`（`src`）/ `cse_thumbnail[]`（`src` / `width` / `height`）/ `metatags[]`（`og:title` / `og:description` / `og:image` など） |
-| `notFound.searchTerms` | 0 件のときだけ出力する（中身は検索キーワード） |
+| `notFound.searchTerms` | 0 件のときのみ出力される（中身は検索キーワード） |
 | `searchInformation` | `totalResults` / `formattedTotalResults`（Google の推定値） |
 | `queries.request[]` | `searchTerms` / `startIndex` / `count` / `totalResults` |
-| `queries.previousPage[]` / `queries.nextPage[]` | `searchTerms` / `encodedSearchTerms`（URL エンコード済み） / `startIndex` / `count`。前後のページがあるときだけ出力する |
+| `queries.previousPage[]` / `queries.nextPage[]` | `searchTerms` / `encodedSearchTerms`（URL エンコード済み） / `startIndex` / `count`。前後のページが存在するときのみ出力される |
 | `pager.pages[]` | `page` / `encodedSearchTerms`（URL エンコード済み） / `startIndex` / `isCurrent`（最大 10 件、最大ページ数まで） |
-| `spelling` | `correctedQuery` / `htmlCorrectedQuery` / `isApplied`（スペル訂正があったときだけ） |
+| `spelling` | `correctedQuery` / `htmlCorrectedQuery` / `isApplied`（スペル訂正があったときのみ） |
 
-リンクは `http` / `https` の URL だけを出力します。
+リンクは `http` / `https` の URL のみを出力します。
 
-`pagemap` の中身はページによって変わります。`metatags[]` は、ページのメタタグの `name` / `property` の値がそのまま変数名になり、あるものだけ出力します。
+`pagemap` の中身はページによって異なります。`metatags[]` は、ページのメタタグの `name` / `property` の値がそのまま変数名になり、存在するものだけ出力されます。
 
 ```html
 <!-- 標準テンプレート（items:loop の中） -->
@@ -227,38 +227,38 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 
 | コード | 意味 |
 | --- | --- |
-| `config_error` | 設定の不足・誤り（ID の形式、API キー・サービスアカウントキーが無い、キーのファイルを読めないなど） |
+| `config_error` | 設定の不足・誤り（ID の形式、API キー・サービスアカウントキーが存在しない、キーのファイルを読み込めないなど） |
 | `failed_precondition` | lite で公開ウェブサイト以外のエンジンを指定したなど、Google 側の前提条件を満たしていない |
-| `quota_exceeded` | 上限超過（検索は 300 回/分）。キャッシュがあれば古い結果を返し、`isStale` を付ける |
+| `quota_exceeded` | 上限超過（検索は 300 回/分）。キャッシュが存在する場合は古い結果を返し、`isStale` を付与する |
 | `auth_error` | API キー・サービスアカウントの認証や権限の失敗 |
 | `invalid_argument` | リクエストの値が不正 |
 | `not_found` | プロジェクト・エンジン・サービング設定が見つからない |
 | `http_error` | 上記以外の HTTP エラー |
 | `network_error` | 接続できない・タイムアウト |
-| `invalid_response` | Google の応答を読めない |
+| `invalid_response` | Google の応答を解析できない |
 | `unexpected_error` | 処理中の想定外のエラー |
 
-失敗は監査ログに記録します（`quota_exceeded` は NOTICE、それ以外は WARNING）。同じブログ・同じ種類の失敗は 10 分に 1 件だけ記録し、通知メールが大量に送られないようにしています。
+失敗は監査ログに記録します（`quota_exceeded` は NOTICE、それ以外は WARNING）。同じブログ・同じ種類の失敗は 10 分に 1 件のみ記録し、通知メールが大量に送信されないようにしています。
 
 ## セキュリティ
 
-- API キーはサーバー側だけで使い、検索ページのテンプレートやブラウザには出力しません。設定ページ（ブログの管理者だけが開けます）では伏せ字の入力欄に保存済みの値を入れて表示します。管理画面に保存したくない場合は環境変数で渡してください。
-- API キーが漏れると、第三者がお客様の課金で検索できます。API の制限と IP アドレス制限を必ず付けてください。
-- サービスアカウントキーは公開ディレクトリの外に置くことを推奨します。中に置く場合は、`.htaccess` などでブラウザから読めないようにしてください。
-- 検索のたびの `userPseudoId` には、セッション Cookie のハッシュ（無ければ `anonymous`）を使います。Cookie を新しく発行することはありません。
+- API キーはサーバー側でのみ利用し、検索ページのテンプレートやブラウザには出力しません。設定ページ（ブログの管理者のみアクセスできます）では、保存済みの値を伏せ字で表示します。管理画面に保存したくない場合は環境変数で指定してください。
+- API キーが漏れると、第三者がお客様の課金で検索できます。API の制限と IP アドレス制限を必ず設定してください。
+- サービスアカウントキーは公開ディレクトリの外に設置することを推奨します。中に設置する場合は、`.htaccess` などでブラウザから読めないようにしてください。
+- 検索のたびの `userPseudoId` には、セッション Cookie のハッシュ（存在しない場合は `anonymous`）を利用します。Cookie を新しく発行することはありません。
 
 ## アンインストール
 
-アンインストールすると、全ブログの設定（`google_site_search_` で始まるコンフィグ）を削除します。テーブルは作りません。
+アンインストールすると、全ブログの設定（`google_site_search_` で始まるコンフィグ）を削除します。テーブルは作成しません。
 
 ## 開発
 
-`src/` が本体で、`extension/plugins/GoogleSiteSearch/` に置きます（同梱の `docker-compose.yml` はマウントしています）。
+`src/` が本体で、`extension/plugins/GoogleSiteSearch/` に設置します（同梱の `docker-compose.yml` はマウントしています）。
 
 ```
 src/
 ├── ServiceProvider.php          # 設定ページ・モジュール選択肢・表示設定・JS の登録、アンインストール
-├── assets/module-edit.js        # モジュール ID の編集画面に、使う引数（キーワード）を登録する
+├── assets/module-edit.js        # モジュール ID の編集画面に、利用する引数（キーワード）を登録する
 ├── GET/GoogleSiteSearch.php    # 標準テンプレート用モジュール
 ├── Modules/Get/V2/GoogleSiteSearch.php  # Twig 用モジュール
 ├── Services/                    # 検索の本体（単体テストの対象）
@@ -283,19 +283,19 @@ composer test      # PHPUnit
 composer check     # 上の 3 つ
 ```
 
-PHPStan の `scanDirectories` と PHPUnit の `ACMS_ROOT` は、a-blog cms 本体の場所に合わせてください（ローカルでの上書きは git 管理外の `phpstan.neon` に書けます）。
+PHPStan の `scanDirectories` と PHPUnit の `ACMS_ROOT` は、a-blog cms 本体の場所に合わせてください（ローカルでの上書きは git 管理外の `phpstan.neon` に記述できます）。
 
 ### リリース
 
 バージョンは `src/ServiceProvider.php` の `$version` で管理し、Git のタグとそろえます。
 
 ```bash
-composer package             # build/GoogleSiteSearch.zip を作る
-composer release:patch       # バージョンを上げてコミット・タグ付け（minor / major もある）
+composer package             # build/GoogleSiteSearch.zip を作成する
+composer release:patch       # バージョンを上げてコミット・タグ付け（minor / major も利用可能）
 git push --follow-tags       # release.yml がテストに通ったことを確かめ、zip を GitHub Release に公開
 ```
 
-未コミットの変更があると `composer release:*` は止まります。
+未コミットの変更が存在する場合、`composer release:*` は中断されます。
 
 ## ライセンス
 
