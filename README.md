@@ -13,7 +13,7 @@ Google Custom Search JSON API（Json_2Tpl で使っていたもの）は **2027-
 
 ## ダウンロード
 
-[Google Site Search](https://github.com/appleple/acms-google-agent-search/releases/latest/download/GoogleSiteSearch.zip)
+[Google Site Search](https://github.com/appleple/acms-google-site-search/releases/latest/download/GoogleSiteSearch.zip)
 
 zip を展開し、`GoogleSiteSearch` ディレクトリを `extension/plugins/` に置きます。
 
