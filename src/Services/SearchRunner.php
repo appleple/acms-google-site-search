@@ -33,7 +33,9 @@ final class SearchRunner
         try {
             $settings = self::settings($blogId, $moduleId);
             $query = SearchQuery::fromInput($keyword, $start, self::pseudoId());
-            $cache = new CoreResultCache();
+            // Why not Cache::temp(): 一時キャッシュは .env が無いとメモリが選ばれ、表示ごとに消えて結果を残せない。
+            // モジュールキャッシュは .env が無くてもデータベースに保存され、本体の Json_2Tpl とも同じ保存先になる
+            $cache = new CoreResultCache(Cache::module());
             $now = static fn (): int => time();
             $service = new SearchService(self::driver($settings, $cache, $now), $cache, $now);
             $result = $service->search($settings, $query);

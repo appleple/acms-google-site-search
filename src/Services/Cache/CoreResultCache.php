@@ -4,19 +4,24 @@ declare(strict_types=1);
 
 namespace Acms\Plugins\GoogleSiteSearch\Services\Cache;
 
-use Acms\Services\Facades\Cache;
+use Acms\Services\Cache\Contracts\AdapterInterface;
 use Throwable;
 
 /**
- * a-blog cms 本体の一時キャッシュ（Cache::temp()）に保存する。
+ * a-blog cms 本体のキャッシュ（SearchRunner からはモジュールキャッシュ）に保存する。
  * キャッシュが使えなくても検索は続けられるため、失敗は握りつぶしてキャッシュなしとして扱う。
  */
 final class CoreResultCache implements ResultCache
 {
+    public function __construct(
+        private readonly AdapterInterface $store
+    ) {
+    }
+
     public function get(string $key): ?array
     {
         try {
-            $value = Cache::temp()->get($key);
+            $value = $this->store->get($key);
         } catch (Throwable) {
             return null;
         }
@@ -30,7 +35,7 @@ final class CoreResultCache implements ResultCache
     public function put(string $key, array $value, int $lifetime): void
     {
         try {
-            Cache::temp()->put($key, $value, $lifetime);
+            $this->store->put($key, $value, $lifetime);
         } catch (Throwable) {
             // キャッシュなしで動かす
         }
