@@ -79,7 +79,7 @@ API キーとサービスアカウントキーのパスは、管理画面に保�
 | serving config | `google_site_search_serving_config` | `default_search` | |
 | API キー | `google_site_search_api_key` | | lite で必須 |
 | サービスアカウントの鍵 | `google_site_search_service_account_path` | | standard で必須。JSON キーのフルパス |
-| キャッシュ（秒） | `google_site_search_cache_ttl` | `0` | 0〜86400。0 はキャッシュしない |
+| キャッシュ（秒） | `google_site_search_cache_ttl` | `0` | 0〜86400。0 はキャッシュしない。本体のモジュールキャッシュ（初期設定ではデータベース）に保存する |
 | タイムアウト（秒） | `google_site_search_timeout` | `10` | 1〜60 |
 
 ### モジュール ID の「表示設定」
